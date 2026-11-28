@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本語フラッシュ — Belajar Bahasa Jepang</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f0f4f8;
+      --surface:   #ffffff;
+      --surface2:  #e8edf3;
+      --border:    #d0d9e4;
+      --text:      #1a2332;
+      --text2:     #4a5568;
+      --accent:    #4f46e5;
+      --accent2:   #7c3aed;
+      --green:     #10b981;
+      --red:       #ef4444;
+      --yellow:    #f59e0b;
+      --radius:    16px;
+      --shadow:    0 4px 24px rgba(0,0,0,.10);
+      --trans:     .3s ease;
+    }
+    body.dark {
+      --bg:       #0f172a;
+      --surface:  #1e293b;
+      --surface2: #273549;
+      --border:   #334155;
+      --text:     #e2e8f0;
+      --text2:    #94a3b8;
+      --shadow:   0 4px 24px rgba(0,0,0,.40);
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background var(--trans), color var(--trans);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+    .nav-logo span { color: var(--text); font-weight: 400; }
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links button {
+      background: none; border: none; cursor: pointer;
+      padding: .45rem .85rem; border-radius: 8px;
+      font-size: .88rem; color: var(--text2); font-weight: 500;
+      transition: background var(--trans), color var(--trans);
+    }
+    .nav-links button:hover { background: var(--surface2); color: var(--text); }
+    .nav-links button.active { background: var(--accent); color: #fff; }
+    .nav-right { display: flex; gap: .5rem; align-items: center; }
+    .icon-btn {
+      background: var(--surface2); border: none; border-radius: 50%;
+      width: 38px; height: 38px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--text2);
+      transition: background var(--trans), color var(--trans);
+    }
+    .icon-btn:hover { background: var(--border); color: var(--text); }
+    .hamburger { display: none; }
+    .nav-user-pill {
+      display: flex; align-items: center; gap: .4rem;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 20px; padding: .3rem .75rem .3rem .4rem;
+      font-size: .82rem; font-weight: 600; color: var(--text);
+    }
+    .nav-user-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem; font-weight: 800; flex-shrink: 0;
+    }
+    .btn-logout-nav {
+      background: none; border: none; cursor: pointer;
+      font-size: .78rem; color: var(--text2); padding: .2rem .4rem;
+      border-radius: 6px; transition: background .2s, color .2s;
+    }
+    .btn-logout-nav:hover { background: var(--red); color: #fff; }
+
+    /* ===== MAIN ===== */
+    main { flex: 1; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; width: 100%; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 1.5rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .65rem 1.35rem; border-radius: 10px; border: none;
+      font-size: .9rem; font-weight: 600; cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #059669; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #dc2626; }
+
+    /* ===== HOME ===== */
+    .hero { text-align: center; padding: 3rem 1rem 2rem; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin-bottom: .5rem; }
+    .hero p { font-size: 1.05rem; color: var(--text2); margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-card .label { font-size: .82rem; color: var(--text2); margin-top: .25rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; margin-bottom: .5rem; }
+    .progress-bar { background: var(--surface2); border-radius: 20px; height: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 20px; transition: width .5s ease; }
+    .home-progress { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
+
+    /* ===== FLASHCARD ===== */
+    .fc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem; }
+    .fc-counter { font-size: .9rem; color: var(--text2); font-weight: 600; }
+    .fc-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .scene { width: 100%; perspective: 1200px; margin-bottom: 1.25rem; cursor: pointer; }
+    .card-wrap { width: 100%; height: 300px; position: relative; transform-style: preserve-3d; transition: transform .5s ease; }
+    .card-wrap.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center;
+    }
+    .card-back { transform: rotateY(180deg); }
+    .card-kanji { font-size: 4.5rem; font-weight: 800; color: var(--accent); line-height: 1.1; margin-bottom: .5rem; }
+    .card-reading { font-size: 1.3rem; color: var(--text2); margin-bottom: 1rem; letter-spacing: .05em; }
+    .card-en { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+    .card-id { font-size: 1rem; color: var(--text2); }
+    .card-hint { font-size: .82rem; color: var(--text2); margin-top: 1.5rem; opacity: .7; }
+    .jlpt-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--accent); color: #fff;
+      font-size: .72rem; font-weight: 700; padding: .25rem .6rem;
+      border-radius: 20px; letter-spacing: .5px;
+    }
+    .mastered-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: 1.2rem;
+    }
+    .fc-progress { margin-bottom: 1rem; }
+    .fc-nav { display: flex; gap: .5rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+    .fc-cat-label { font-size: .82rem; color: var(--text2); font-weight: 600; text-align: center; margin-bottom: .75rem; }
+
+    /* ===== QUIZ ===== */
+    .quiz-setup { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+    .quiz-setup h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .quiz-form-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .quiz-form-col { flex: 1; min-width: 180px; }
+    .quiz-form-col label { font-size: .85rem; font-weight: 600; color: var(--text2); display: block; margin-bottom: .4rem; }
+    .quiz-form-col select, .quiz-form-col input {
+      width: 100%; padding: .6rem .9rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--text); font-size: .9rem; outline: none;
+    }
+    .quiz-question-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); margin-bottom: 1.25rem; }
+    .quiz-q-num { font-size: .82rem; color: var(--text2); font-weight: 600; margin-bottom: .75rem; }
+    .quiz-q-text { font-size: 2.5rem; font-weight: 800; color: var(--accent); text-align: center; margin-bottom: .5rem; }
+    .quiz-q-sub { font-size: 1rem; color: var(--text2); text-align: center; margin-bottom: 1.5rem; }
+    .quiz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .choice-btn {
+      padding: .85rem 1rem; border: 2px solid var(--border);
+      border-radius: 12px; background: var(--surface); color: var(--text);
+      font-size: .95rem; font-weight: 500; cursor: pointer; text-align: left;
+      transition: border .2s, background .2s, transform .15s;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: var(--surface2); }
+    .choice-btn.correct { border-color: var(--green); background: rgba(16,185,129,.12); color: var(--green); }
+    .choice-btn.wrong   { border-color: var(--red);   background: rgba(239,68,68,.12);  color: var(--red); }
+    .quiz-feedback { text-align: center; font-size: 1.1rem; font-weight: 700; min-height: 1.5rem; margin-top: .75rem; }
+    .quiz-progress-wrap { margin-bottom: 1rem; }
+    .quiz-results { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow); text-align: center; }
+    .score-circle { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 1.5rem auto; }
+    .score-circle .big { font-size: 2rem; font-weight: 800; color: #fff; }
+    .score-circle .small { font-size: .75rem; color: rgba(255,255,255,.8); }
+    .score-breakdown { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1.5rem; }
+    .score-breakdown .item { text-align: center; }
+    .score-breakdown .n { font-size: 1.75rem; font-weight: 800; }
+    .score-breakdown .l { font-size: .82rem; color: var(--text2); }
+
+    /* ===== CATEGORIES ===== */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .cat-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1rem; text-align: center;
+      cursor: pointer; transition: border .2s, transform .2s, box-shadow .2s;
+      box-shadow: var(--shadow);
+    }
+    .cat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cat-card.selected { border-color: var(--accent); background: rgba(79,70,229,.06); }
+    .cat-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .cat-name { font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
+    .cat-count { font-size: .78rem; color: var(--text2); }
+    .cat-progress-bar { margin-top: .5rem; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .cat-progress-fill { height: 100%; background: var(--green); border-radius: 4px; }
+
+    /* ===== PROGRESS PAGE ===== */
+    .progress-page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .progress-cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
+    .progress-cat-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .75rem; }
+    .mastered-words { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+    .mastered-words h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+    .mastered-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .mastered-tag {
+      background: rgba(16,185,129,.12); border: 1px solid var(--green);
+      border-radius: 20px; padding: .3rem .75rem;
+      font-size: .82rem; color: var(--green); font-weight: 600;
+    }
+
+    /* ===== SETTINGS ===== */
+    .settings-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); margin-bottom: 1.25rem;
+    }
+    .settings-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text2); text-transform: uppercase; letter-spacing: .5px; }
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .75rem 0; border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row label { font-size: .95rem; font-weight: 500; }
+    .setting-row p { font-size: .82rem; color: var(--text2); margin-top: .2rem; }
+    .toggle { position: relative; width: 46px; height: 26px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; cursor: pointer; background: var(--border); border-radius: 26px; transition: .3s; }
+    .toggle-slider:before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .3s; }
+    .toggle input:checked + .toggle-slider { background: var(--accent); }
+    .toggle input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+    /* ===== LOGIN MODAL ===== */
+    #loginOverlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    #loginOverlay.hidden { display: none; }
+    .login-box {
+      background: var(--surface); border-radius: var(--radius);
+      box-shadow: 0 8px 48px rgba(0,0,0,.25);
+      width: 100%; max-width: 420px; padding: 2rem 2rem 1.75rem;
+      animation: loginSlideIn .28s ease;
+    }
+    @keyframes loginSlideIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .login-logo { text-align: center; margin-bottom: 1.5rem; }
+    .login-logo .jp-title { font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+    .login-logo p { font-size: .88rem; color: var(--text2); margin-top: .3rem; }
+    .login-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; background: var(--surface2); border-radius: 10px; padding: .3rem; }
+    .login-tab { flex: 1; padding: .55rem; border: none; background: none; border-radius: 8px; cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--text2); transition: background .2s, color .2s; }
+    .login-tab.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+    .login-form { display: none; flex-direction: column; gap: .9rem; }
+    .login-form.active { display: flex; }
+    .login-form label { font-size: .82rem; font-weight: 600; color: var(--text2); display: block; margin-bottom: .3rem; }
+    .login-form input {
+      width: 100%; padding: .7rem .9rem; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); color: var(--text);
+      font-size: .95rem; outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .login-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+    .err-msg { font-size: .82rem; color: var(--red); min-height: 1rem; text-align: center; font-weight: 500; }
+    .btn-login { width: 100%; padding: .75rem; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .15s; }
+    .btn-login:hover { background: #4338ca; transform: translateY(-1px); }
+    .login-divider { text-align: center; font-size: .78rem; color: var(--text2); margin: .25rem 0; }
+    .login-guest { width: 100%; padding: .6rem; background: var(--surface2); color: var(--text2); border: 1px solid var(--border); border-radius: 10px; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .login-guest:hover { background: var(--border); }
+    .server-status { font-size: .75rem; text-align: center; padding: .5rem; border-radius: 8px; margin-top: .75rem; }
+    .server-status.online { background: rgba(16,185,129,.1); color: var(--green); }
+    .server-status.offline { background: rgba(239,68,68,.1); color: var(--red); }
+
+    /* ===== TOAST ===== */
+    #toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: var(--surface);
+      padding: .75rem 1.5rem; border-radius: 10px; font-size: .9rem; font-weight: 600;
+      z-index: 999; transition: transform .3s ease, opacity .3s ease; opacity: 0;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); z-index: 100; padding: .5rem 0 calc(.5rem + env(safe-area-inset-bottom)); }
+    .mobile-nav-items { display: flex; justify-content: space-around; }
+    .mobile-nav-item { display: flex; flex-direction: column; align-items: center; gap: .2rem; background: none; border: none; cursor: pointer; padding: .4rem .6rem; font-size: .68rem; color: var(--text2); font-weight: 600; transition: color .2s; }
+    .mobile-nav-item .icon { font-size: 1.3rem; }
+    .mobile-nav-item.active { color: var(--accent); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: block; }
+      main { padding: 1rem 1rem 5rem; }
+      .card-kanji { font-size: 3rem; }
+      .quiz-choices { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 400px) {
+      .card-kanji { font-size: 2.4rem; }
+      .fc-nav { gap: .5rem; }
+      .btn { padding: .55rem 1rem; font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="jp-title">🗾 日本語フラッシュ</div>
+      <p>Belajar bahasa Jepang dengan cara yang menyenangkan</p>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" id="tabLogin" onclick="switchAuthTab('login')">🔑 Masuk</button>
+      <button class="login-tab" id="tabRegister" onclick="switchAuthTab('register')">✨ Daftar</button>
+    </div>
+    <!-- Login Form -->
+    <div class="login-form active" id="formLogin">
+      <div>
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" placeholder="Masukkan username" autocomplete="username">
+      </div>
+      <div>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+      </div>
+      <div class="err-msg" id="loginErr"></div>
+      <button class="btn-login" onclick="doLogin()">Masuk →</button>
+      <div class="login-divider">— atau —</div>
+      <button class="login-guest" onclick="doGuestLogin()">👤 Lanjut sebagai Tamu</button>
+    </div>
+    <!-- Register Form -->
+    <div class="login-form" id="formRegister">
+      <div>
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" placeholder="3–20 karakter (huruf, angka, _)" autocomplete="username">
+      </div>
+      <div>
+        <label for="regDisplayName">Nama Tampilan</label>
+        <input type="text" id="regDisplayName" placeholder="Nama yang ditampilkan di app">
+      </div>
+      <div>
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Minimal 6 karakter" autocomplete="new-password">
+      </div>
+      <div>
+        <label for="regPassword2">Konfirmasi Password</label>
+        <input type="password" id="regPassword2" placeholder="Ulangi password" autocomplete="new-password">
+      </div>
+      <div class="err-msg" id="registerErr"></div>
+      <button class="btn-login" onclick="doRegister()">Buat Akun →</button>
+    </div>
+    <div id="serverStatus" class="server-status"></div>
+  </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">🗾 <span>日本語</span>フラッシュ</div>
+  <ul class="nav-links" id="navLinks">
+    <li><button onclick="showPage('home')" data-page="home">Home</button></li>
+    <li><button onclick="showPage('flashcards')" data-page="flashcards">Flashcards</button></li>
+    <li><button onclick="showPage('quiz')" data-page="quiz">Quiz</button></li>
+    <li><button onclick="showPage('categories')" data-page="categories">Categories</button></li>
+    <li><button onclick="showPage('progress')" data-page="progress">Progress</button></li>
+    <li><button onclick="showPage('settings')" data-page="settings">Settings</button></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-user-pill" id="navUserPill" style="display:none">
+      <div class="nav-user-avatar" id="navUserAvatar">?</div>
+      <span id="navUserName">Tamu</span>
+      <button class="btn-logout-nav" onclick="doLogout()" title="Keluar">✕</button>
+    </div>
+    <button class="icon-btn" onclick="toggleDark()" title="Toggle dark mode" id="darkBtn">🌙</button>
+  </div>
+</nav>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+
+  <!-- HOME PAGE -->
+  <section class="page" id="page-home">
+    <div class="hero">
+      <h1>🗾 日本語フラッシュ</h1>
+      <p>Belajar kosakata Jepang dengan flashcard interaktif</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('flashcards')">🃏 Mulai Belajar</button>
+        <button class="btn btn-secondary" onclick="showPage('quiz')">🎯 Mulai Quiz</button>
+        <button class="btn btn-secondary" onclick="showPage('categories')">📚 Pilih Kategori</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="homeStats"></div>
+    <div class="home-progress" id="homeProgress"></div>
+  </section>
+
+  <!-- FLASHCARD PAGE -->
+  <section class="page" id="page-flashcards">
+    <div class="fc-header">
+      <h1 class="page-title" style="margin:0">🃏 Flashcards</h1>
+      <div class="fc-actions">
+        <button class="btn btn-secondary" onclick="shuffleDeck()">🔀 Shuffle</button>
+        <button class="btn btn-secondary" onclick="restartDeck()">🔄 Restart</button>
+        <button class="btn btn-secondary" onclick="speakCard()">🔊 Audio</button>
+      </div>
+    </div>
+    <div class="fc-cat-label" id="fcCatLabel"></div>
+    <div class="fc-progress">
+      <div class="progress-label">
+        <span id="fcProgressLabel">Progress</span>
+        <span id="fcProgressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="fcProgressFill"></div></div>
+    </div>
+    <div class="scene" onclick="flipCard()">
+      <div class="card-wrap" id="cardWrap">
+        <div class="card-face card-front">
+          <div class="jlpt-badge" id="cardJlptBadge" style="display:none"></div>
+          <div class="mastered-badge" id="cardMasteredBadge"></div>
+          <div class="card-kanji" id="cardKanji">—</div>
+          <div class="card-hint">クリックして裏を見る / Klik untuk lihat arti</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-reading" id="cardReading">—</div>
+          <div class="card-en" id="cardEn">—</div>
+          <div class="card-id" id="cardId">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-counter" style="text-align:center;margin-bottom:.75rem" id="fcCounter">0 / 0</div>
+    <div class="fc-nav">
+      <button class="btn btn-secondary" onclick="prevCard()">← Prev</button>
+      <button class="btn btn-secondary" onclick="flipCard()">🔄 Flip</button>
+      <button class="btn btn-green" onclick="markMastered()">✅ Dikuasai</button>
+      <button class="btn btn-red" onclick="markUnmastered()">❌ Belum</button>
+      <button class="btn btn-secondary" onclick="nextCard()">Next →</button>
+    </div>
+  </section>
+
+  <!-- QUIZ PAGE -->
+  <section class="page" id="page-quiz">
+    <h1 class="page-title">🎯 Quiz</h1>
+    <div id="quizSetup" class="quiz-setup">
+      <h2>Pengaturan Quiz</h2>
+      <div class="quiz-form-row">
+        <div class="quiz-form-col">
+          <label>Kategori</label>
+          <select id="quizCatSel" onchange="state.quizCat=this.value"></select>
+        </div>
+        <div class="quiz-form-col">
+          <label>Jenis Soal</label>
+          <select id="quizTypeSel" onchange="state.quizType=this.value">
+            <option value="kanji">Kanji → Arti Indonesia</option>
+            <option value="reading">Hiragana → Arti Indonesia</option>
+            <option value="id2kanji">Arti Indonesia → Kanji</option>
+            <option value="en2kanji">Arti Inggris → Kanji</option>
+          </select>
+        </div>
+        <div class="quiz-form-col">
+          <label>Jumlah Soal</label>
+          <input type="number" id="quizCountIn" min="5" max="50" value="10" onchange="state.quizCount=parseInt(this.value)||10">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">🚀 Mulai Quiz</button>
+    </div>
+    <div id="quizActive" style="display:none">
+      <div class="quiz-progress-wrap">
+        <div class="progress-label">
+          <span id="quizProgressLabel">Soal 1 / 10</span>
+          <span id="quizProgressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="quizProgressFill"></div></div>
+      </div>
+      <div class="quiz-question-box">
+        <div class="quiz-q-num" id="quizQNum"></div>
+        <div class="quiz-q-text" id="quizQText"></div>
+        <div class="quiz-q-sub" id="quizQSub"></div>
+        <div class="quiz-choices" id="quizChoices"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+      </div>
+      <div style="text-align:center">
+        <button class="btn btn-secondary" id="quizNextBtn" onclick="nextQuizQuestion()" style="display:none">Soal Berikutnya →</button>
+      </div>
+    </div>
+    <div id="quizResults" class="quiz-results" style="display:none">
+      <h2 style="font-size:1.5rem;font-weight:800;">🎉 Quiz Selesai!</h2>
+      <div class="score-circle">
+        <div class="big" id="resultScore">0%</div>
+        <div class="small">Skor</div>
+      </div>
+      <div class="score-breakdown">
+        <div class="item"><div class="n" style="color:var(--green)" id="resultCorrect">0</div><div class="l">Benar</div></div>
+        <div class="item"><div class="n" style="color:var(--red)" id="resultWrong">0</div><div class="l">Salah</div></div>
+        <div class="item"><div class="n" style="color:var(--accent)" id="resultTotal">0</div><div class="l">Total Soal</div></div>
+      </div>
+      <p id="resultMessage" style="color:var(--text2);margin-bottom:1.5rem;font-size:1rem;"></p>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="restartQuiz()">🔁 Ulangi Quiz</button>
+        <button class="btn btn-secondary" onclick="showPage('quiz')">← Kembali ke Setup</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES PAGE -->
+  <section class="page" id="page-categories">
+    <h1 class="page-title">📚 Pilih Kategori</h1>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- PROGRESS PAGE -->
+  <section class="page" id="page-progress">
+    <h1 class="page-title">📈 Progress Belajar</h1>
+    <div class="progress-page-grid" id="progressGrid"></div>
+    <div class="mastered-words">
+      <h2>✅ Kata yang Sudah Dikuasai (<span id="masteredCount">0</span>)</h2>
+      <div class="mastered-list" id="masteredList" style="margin-top:.75rem;"></div>
+      <p id="noMastered" style="color:var(--text2);font-size:.9rem;">Belum ada kata yang dikuasai. Mulai belajar!</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS PAGE -->
+  <section class="page" id="page-settings">
+    <h1 class="page-title">⚙️ Pengaturan</h1>
+    <div class="settings-section">
+      <h2>Tampilan</h2>
+      <div class="setting-row">
+        <div><label>Dark Mode</label><p>Aktifkan tema gelap untuk penggunaan malam hari</p></div>
+        <label class="toggle"><input type="checkbox" id="darkModeToggle" onchange="toggleDarkFromSettings(this)"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><label>Tampilkan JLPT Badge</label><p>Tampilkan label level JLPT pada flashcard</p></div>
+        <label class="toggle"><input type="checkbox" id="jlptBadgeToggle" checked onchange="saveSetting('showJlptBadge', this.checked)"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><label>Auto-flip Kartu</label><p>Otomatis balik kartu saat pindah ke kartu berikutnya</p></div>
+        <label class="toggle"><input type="checkbox" id="autoFlipToggle" onchange="saveSetting('autoFlip', this.checked)"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div class="settings-section">
+      <h2>Audio</h2>
+      <div class="setting-row">
+        <div><label>Aktifkan Audio</label><p>Gunakan Web Speech API untuk pelafalan Jepang</p></div>
+        <label class="toggle"><input type="checkbox" id="audioToggle" checked onchange="saveSetting('audioEnabled', this.checked)"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <div><label>Test Audio</label><p>Dengarkan contoh pelafalan</p></div>
+        <button class="btn btn-secondary" onclick="testAudio()">🔊 Test</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <h2>Data</h2>
+      <div class="setting-row">
+        <div><label>Reset Progress</label><p>Hapus semua progress belajar dan data kata dikuasai</p></div>
+        <button class="btn btn-red" onclick="resetProgress()">🗑 Reset</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <h2>Akun</h2>
+      <div class="setting-row">
+        <div>
+          <label id="settingsAccountLabel">—</label>
+          <p id="settingsAccountSub"></p>
+        </div>
+        <span></span>
+      </div>
+      <div class="setting-row" id="settingsChangePwRow">
+        <div><label>Ganti Password</label><p>Ubah password akun Anda</p></div>
+        <button class="btn btn-secondary" onclick="showChangePassword()">🔒 Ganti</button>
+      </div>
+      <div class="setting-row">
+        <div><label>Logout</label><p>Keluar dari akun dan kembali ke halaman login</p></div>
+        <button class="btn btn-red" onclick="doLogout()">🚪 Logout</button>
+      </div>
+      <div class="setting-row" id="settingsDeleteRow">
+        <div><label>Hapus Akun</label><p>Hapus akun dan semua data progress secara permanen</p></div>
+        <button class="btn btn-red" onclick="doDeleteAccount()">🗑 Hapus Akun</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Change Password Modal -->
+  <div id="changePwModal" style="display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:1rem;">
+    <div style="background:var(--surface);border-radius:var(--radius);padding:1.75rem;width:100%;max-width:380px;box-shadow:var(--shadow);">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">🔒 Ganti Password</h3>
+      <div style="display:flex;flex-direction:column;gap:.85rem;">
+        <div><label style="font-size:.82rem;font-weight:600;color:var(--text2);display:block;margin-bottom:.3rem;">Password Lama</label>
+          <input type="password" id="cpOldPw" style="width:100%;padding:.65rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.95rem;outline:none;" placeholder="Password saat ini"></div>
+        <div><label style="font-size:.82rem;font-weight:600;color:var(--text2);display:block;margin-bottom:.3rem;">Password Baru</label>
+          <input type="password" id="cpNewPw" style="width:100%;padding:.65rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.95rem;outline:none;" placeholder="Minimal 6 karakter"></div>
+        <div><label style="font-size:.82rem;font-weight:600;color:var(--text2);display:block;margin-bottom:.3rem;">Konfirmasi Password Baru</label>
+          <input type="password" id="cpConfirmPw" style="width:100%;padding:.65rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:.95rem;outline:none;" placeholder="Ulangi password baru"></div>
+        <div id="cpErr" style="font-size:.82rem;color:var(--red);min-height:1rem;font-weight:500;"></div>
+        <div style="display:flex;gap:.75rem;">
+          <button onclick="doChangePassword()" style="flex:1;padding:.65rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;">Simpan</button>
+          <button onclick="hideChangePassword()" style="flex:1;padding:.65rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer;">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-items">
+    <button class="mobile-nav-item active" data-page="home" onclick="showPage('home')"><span class="icon">🏠</span>Home</button>
+    <button class="mobile-nav-item" data-page="flashcards" onclick="showPage('flashcards')"><span class="icon">🃏</span>Cards</button>
+    <button class="mobile-nav-item" data-page="quiz" onclick="showPage('quiz')"><span class="icon">🎯</span>Quiz</button>
+    <button class="mobile-nav-item" data-page="categories" onclick="showPage('categories')"><span class="icon">📚</span>Kategori</button>
+    <button class="mobile-nav-item" data-page="progress" onclick="showPage('progress')"><span class="icon">📈</span>Progress</button>
+    <button class="mobile-nav-item" data-page="settings" onclick="showPage('settings')"><span class="icon">⚙️</span>Settings</button>
+  </div>
+</nav>
+
+<script>
+// =====================================================
+// VOCABULARY DATABASE
+// =====================================================
+const VOCAB = [
+  // === Hiragana ===
+  { kanji:"あ", reading:"あ", en:"a", id:"a", category:"Hiragana", jlpt:"" },
+  { kanji:"い", reading:"い", en:"i", id:"i", category:"Hiragana", jlpt:"" },
+  { kanji:"う", reading:"う", en:"u", id:"u", category:"Hiragana", jlpt:"" },
+  { kanji:"え", reading:"え", en:"e", id:"e", category:"Hiragana", jlpt:"" },
+  { kanji:"お", reading:"お", en:"o", id:"o", category:"Hiragana", jlpt:"" },
+  { kanji:"か", reading:"か", en:"ka", id:"ka", category:"Hiragana", jlpt:"" },
+  { kanji:"き", reading:"き", en:"ki", id:"ki", category:"Hiragana", jlpt:"" },
+  { kanji:"く", reading:"く", en:"ku", id:"ku", category:"Hiragana", jlpt:"" },
+  { kanji:"け", reading:"け", en:"ke", id:"ke", category:"Hiragana", jlpt:"" },
+  { kanji:"こ", reading:"こ", en:"ko", id:"ko", category:"Hiragana", jlpt:"" },
+  { kanji:"さ", reading:"さ", en:"sa", id:"sa", category:"Hiragana", jlpt:"" },
+  { kanji:"し", reading:"し", en:"shi", id:"shi", category:"Hiragana", jlpt:"" },
+  { kanji:"す", reading:"す", en:"su", id:"su", category:"Hiragana", jlpt:"" },
+  { kanji:"せ", reading:"せ", en:"se", id:"se", category:"Hiragana", jlpt:"" },
+  { kanji:"そ", reading:"そ", en:"so", id:"so", category:"Hiragana", jlpt:"" },
+  { kanji:"た", reading:"た", en:"ta", id:"ta", category:"Hiragana", jlpt:"" },
+  { kanji:"ち", reading:"ち", en:"chi", id:"chi", category:"Hiragana", jlpt:"" },
+  { kanji:"つ", reading:"つ", en:"tsu", id:"tsu", category:"Hiragana", jlpt:"" },
+  { kanji:"て", reading:"て", en:"te", id:"te", category:"Hiragana", jlpt:"" },
+  { kanji:"と", reading:"と", en:"to", id:"to", category:"Hiragana", jlpt:"" },
+  { kanji:"な", reading:"な", en:"na", id:"na", category:"Hiragana", jlpt:"" },
+  { kanji:"に", reading:"に", en:"ni", id:"ni", category:"Hiragana", jlpt:"" },
+  { kanji:"ぬ", reading:"ぬ", en:"nu", id:"nu", category:"Hiragana", jlpt:"" },
+  { kanji:"ね", reading:"ね", en:"ne", id:"ne", category:"Hiragana", jlpt:"" },
+  { kanji:"の", reading:"の", en:"no", id:"no", category:"Hiragana", jlpt:"" },
+  { kanji:"は", reading:"は", en:"ha", id:"ha", category:"Hiragana", jlpt:"" },
+  { kanji:"ひ", reading:"ひ", en:"hi", id:"hi", category:"Hiragana", jlpt:"" },
+  { kanji:"ふ", reading:"ふ", en:"fu", id:"fu", category:"Hiragana", jlpt:"" },
+  { kanji:"へ", reading:"へ", en:"he", id:"he", category:"Hiragana", jlpt:"" },
+  { kanji:"ほ", reading:"ほ", en:"ho", id:"ho", category:"Hiragana", jlpt:"" },
+  { kanji:"ま", reading:"ま", en:"ma", id:"ma", category:"Hiragana", jlpt:"" },
+  { kanji:"み", reading:"み", en:"mi", id:"mi", category:"Hiragana", jlpt:"" },
+  { kanji:"む", reading:"む", en:"mu", id:"mu", category:"Hiragana", jlpt:"" },
+  { kanji:"め", reading:"め", en:"me", id:"me", category:"Hiragana", jlpt:"" },
+  { kanji:"も", reading:"も", en:"mo", id:"mo", category:"Hiragana", jlpt:"" },
+  { kanji:"や", reading:"や", en:"ya", id:"ya", category:"Hiragana", jlpt:"" },
+  { kanji:"ゆ", reading:"ゆ", en:"yu", id:"yu", category:"Hiragana", jlpt:"" },
+  { kanji:"よ", reading:"よ", en:"yo", id:"yo", category:"Hiragana", jlpt:"" },
+  { kanji:"ら", reading:"ら", en:"ra", id:"ra", category:"Hiragana", jlpt:"" },
+  { kanji:"り", reading:"り", en:"ri", id:"ri", category:"Hiragana", jlpt:"" },
+  { kanji:"る", reading:"る", en:"ru", id:"ru", category:"Hiragana", jlpt:"" },
+  { kanji:"れ", reading:"れ", en:"re", id:"re", category:"Hiragana", jlpt:"" },
+  { kanji:"ろ", reading:"ろ", en:"ro", id:"ro", category:"Hiragana", jlpt:"" },
+  { kanji:"わ", reading:"わ", en:"wa", id:"wa", category:"Hiragana", jlpt:"" },
+  { kanji:"を", reading:"を", en:"wo (particle)", id:"wo (partikel)", category:"Hiragana", jlpt:"" },
+  { kanji:"ん", reading:"ん", en:"n", id:"n", category:"Hiragana", jlpt:"" },
+  // dakuten
+  { kanji:"が", reading:"が", en:"ga", id:"ga", category:"Hiragana", jlpt:"" },
+  { kanji:"ぎ", reading:"ぎ", en:"gi", id:"gi", category:"Hiragana", jlpt:"" },
+  { kanji:"ぐ", reading:"ぐ", en:"gu", id:"gu", category:"Hiragana", jlpt:"" },
+  { kanji:"げ", reading:"げ", en:"ge", id:"ge", category:"Hiragana", jlpt:"" },
+  { kanji:"ご", reading:"ご", en:"go", id:"go", category:"Hiragana", jlpt:"" },
+  { kanji:"ざ", reading:"ざ", en:"za", id:"za", category:"Hiragana", jlpt:"" },
+  { kanji:"じ", reading:"じ", en:"ji", id:"ji", category:"Hiragana", jlpt:"" },
+  { kanji:"ず", reading:"ず", en:"zu", id:"zu", category:"Hiragana", jlpt:"" },
+  { kanji:"ぜ", reading:"ぜ", en:"ze", id:"ze", category:"Hiragana", jlpt:"" },
+  { kanji:"ぞ", reading:"ぞ", en:"zo", id:"zo", category:"Hiragana", jlpt:"" },
+  { kanji:"だ", reading:"だ", en:"da", id:"da", category:"Hiragana", jlpt:"" },
+  { kanji:"ぢ", reading:"ぢ", en:"ji (di)", id:"ji (di)", category:"Hiragana", jlpt:"" },
+  { kanji:"づ", reading:"づ", en:"zu (du)", id:"zu (du)", category:"Hiragana", jlpt:"" },
+  { kanji:"で", reading:"で", en:"de", id:"de", category:"Hiragana", jlpt:"" },
+  { kanji:"ど", reading:"ど", en:"do", id:"do", category:"Hiragana", jlpt:"" },
+  { kanji:"ば", reading:"ば", en:"ba", id:"ba", category:"Hiragana", jlpt:"" },
+  { kanji:"び", reading:"び", en:"bi", id:"bi", category:"Hiragana", jlpt:"" },
+  { kanji:"ぶ", reading:"ぶ", en:"bu", id:"bu", category:"Hiragana", jlpt:"" },
+  { kanji:"べ", reading:"べ", en:"be", id:"be", category:"Hiragana", jlpt:"" },
+  { kanji:"ぼ", reading:"ぼ", en:"bo", id:"bo", category:"Hiragana", jlpt:"" },
+  // handakuten
+  { kanji:"ぱ", reading:"ぱ", en:"pa", id:"pa", category:"Hiragana", jlpt:"" },
+  { kanji:"ぴ", reading:"ぴ", en:"pi", id:"pi", category:"Hiragana", jlpt:"" },
+  { kanji:"ぷ", reading:"ぷ", en:"pu", id:"pu", category:"Hiragana", jlpt:"" },
+  { kanji:"ぺ", reading:"ぺ", en:"pe", id:"pe", category:"Hiragana", jlpt:"" },
+  { kanji:"ぽ", reading:"ぽ", en:"po", id:"po", category:"Hiragana", jlpt:"" },
+  // yoon
+  { kanji:"きゃ", reading:"きゃ", en:"kya", id:"kya", category:"Hiragana", jlpt:"" },
+  { kanji:"きゅ", reading:"きゅ", en:"kyu", id:"kyu", category:"Hiragana", jlpt:"" },
+  { kanji:"きょ", reading:"きょ", en:"kyo", id:"kyo", category:"Hiragana", jlpt:"" },
+  { kanji:"しゃ", reading:"しゃ", en:"sha", id:"sha", category:"Hiragana", jlpt:"" },
+  { kanji:"しゅ", reading:"しゅ", en:"shu", id:"shu", category:"Hiragana", jlpt:"" },
+  { kanji:"しょ", reading:"しょ", en:"sho", id:"sho", category:"Hiragana", jlpt:"" },
+  { kanji:"ちゃ", reading:"ちゃ", en:"cha", id:"cha", category:"Hiragana", jlpt:"" },
+  { kanji:"ちゅ", reading:"ちゅ", en:"chu", id:"chu", category:"Hiragana", jlpt:"" },
+  { kanji:"ちょ", reading:"ちょ", en:"cho", id:"cho", category:"Hiragana", jlpt:"" },
+  { kanji:"にゃ", reading:"にゃ", en:"nya", id:"nya", category:"Hiragana", jlpt:"" },
+  { kanji:"にゅ", reading:"にゅ", en:"nyu", id:"nyu", category:"Hiragana", jlpt:"" },
+  { kanji:"にょ", reading:"にょ", en:"nyo", id:"nyo", category:"Hiragana", jlpt:"" },
+  { kanji:"ひゃ", reading:"ひゃ", en:"hya", id:"hya", category:"Hiragana", jlpt:"" },
+  { kanji:"ひゅ", reading:"ひゅ", en:"hyu", id:"hyu", category:"Hiragana", jlpt:"" },
+  { kanji:"ひょ", reading:"ひょ", en:"hyo", id:"hyo", category:"Hiragana", jlpt:"" },
+  { kanji:"みゃ", reading:"みゃ", en:"mya", id:"mya", category:"Hiragana", jlpt:"" },
+  { kanji:"みゅ", reading:"みゅ", en:"myu", id:"myu", category:"Hiragana", jlpt:"" },
+  { kanji:"みょ", reading:"みょ", en:"myo", id:"myo", category:"Hiragana", jlpt:"" },
+  { kanji:"りゃ", reading:"りゃ", en:"rya", id:"rya", category:"Hiragana", jlpt:"" },
+  { kanji:"りゅ", reading:"りゅ", en:"ryu", id:"ryu", category:"Hiragana", jlpt:"" },
+  { kanji:"りょ", reading:"りょ", en:"ryo", id:"ryo", category:"Hiragana", jlpt:"" },
+  { kanji:"ぎゃ", reading:"ぎゃ", en:"gya", id:"gya", category:"Hiragana", jlpt:"" },
+  { kanji:"ぎゅ", reading:"ぎゅ", en:"gyu", id:"gyu", category:"Hiragana", jlpt:"" },
+  { kanji:"ぎょ", reading:"ぎょ", en:"gyo", id:"gyo", category:"Hiragana", jlpt:"" },
+  { kanji:"じゃ", reading:"じゃ", en:"ja", id:"ja", category:"Hiragana", jlpt:"" },
+  { kanji:"じゅ", reading:"じゅ", en:"ju", id:"ju", category:"Hiragana", jlpt:"" },
+  { kanji:"じょ", reading:"じょ", en:"jo", id:"jo", category:"Hiragana", jlpt:"" },
+  { kanji:"びゃ", reading:"びゃ", en:"bya", id:"bya", category:"Hiragana", jlpt:"" },
+  { kanji:"びゅ", reading:"びゅ", en:"byu", id:"byu", category:"Hiragana", jlpt:"" },
+  { kanji:"びょ", reading:"びょ", en:"byo", id:"byo", category:"Hiragana", jlpt:"" },
+  { kanji:"ぴゃ", reading:"ぴゃ", en:"pya", id:"pya", category:"Hiragana", jlpt:"" },
+  { kanji:"ぴゅ", reading:"ぴゅ", en:"pyu", id:"pyu", category:"Hiragana", jlpt:"" },
+  { kanji:"ぴょ", reading:"ぴょ", en:"pyo", id:"pyo", category:"Hiragana", jlpt:"" },
+  // === Katakana ===
+  { kanji:"ア", reading:"ア", en:"a", id:"a", category:"Katakana", jlpt:"" },
+  { kanji:"イ", reading:"イ", en:"i", id:"i", category:"Katakana", jlpt:"" },
+  { kanji:"ウ", reading:"ウ", en:"u", id:"u", category:"Katakana", jlpt:"" },
+  { kanji:"エ", reading:"エ", en:"e", id:"e", category:"Katakana", jlpt:"" },
+  { kanji:"オ", reading:"オ", en:"o", id:"o", category:"Katakana", jlpt:"" },
+  { kanji:"カ", reading:"カ", en:"ka", id:"ka", category:"Katakana", jlpt:"" },
+  { kanji:"キ", reading:"キ", en:"ki", id:"ki", category:"Katakana", jlpt:"" },
+  { kanji:"ク", reading:"ク", en:"ku", id:"ku", category:"Katakana", jlpt:"" },
+  { kanji:"ケ", reading:"ケ", en:"ke", id:"ke", category:"Katakana", jlpt:"" },
+  { kanji:"コ", reading:"コ", en:"ko", id:"ko", category:"Katakana", jlpt:"" },
+  { kanji:"サ", reading:"サ", en:"sa", id:"sa", category:"Katakana", jlpt:"" },
+  { kanji:"シ", reading:"シ", en:"shi", id:"shi", category:"Katakana", jlpt:"" },
+  { kanji:"ス", reading:"ス", en:"su", id:"su", category:"Katakana", jlpt:"" },
+  { kanji:"セ", reading:"セ", en:"se", id:"se", category:"Katakana", jlpt:"" },
+  { kanji:"ソ", reading:"ソ", en:"so", id:"so", category:"Katakana", jlpt:"" },
+  { kanji:"タ", reading:"タ", en:"ta", id:"ta", category:"Katakana", jlpt:"" },
+  { kanji:"チ", reading:"チ", en:"chi", id:"chi", category:"Katakana", jlpt:"" },
+  { kanji:"ツ", reading:"ツ", en:"tsu", id:"tsu", category:"Katakana", jlpt:"" },
+  { kanji:"テ", reading:"テ", en:"te", id:"te", category:"Katakana", jlpt:"" },
+  { kanji:"ト", reading:"ト", en:"to", id:"to", category:"Katakana", jlpt:"" },
+  { kanji:"ナ", reading:"ナ", en:"na", id:"na", category:"Katakana", jlpt:"" },
+  { kanji:"ニ", reading:"ニ", en:"ni", id:"ni", category:"Katakana", jlpt:"" },
+  { kanji:"ヌ", reading:"ヌ", en:"nu", id:"nu", category:"Katakana", jlpt:"" },
+  { kanji:"ネ", reading:"ネ", en:"ne", id:"ne", category:"Katakana", jlpt:"" },
+  { kanji:"ノ", reading:"ノ", en:"no", id:"no", category:"Katakana", jlpt:"" },
+  { kanji:"ハ", reading:"ハ", en:"ha", id:"ha", category:"Katakana", jlpt:"" },
+  { kanji:"ヒ", reading:"ヒ", en:"hi", id:"hi", category:"Katakana", jlpt:"" },
+  { kanji:"フ", reading:"フ", en:"fu", id:"fu", category:"Katakana", jlpt:"" },
+  { kanji:"ヘ", reading:"ヘ", en:"he", id:"he", category:"Katakana", jlpt:"" },
+  { kanji:"ホ", reading:"ホ", en:"ho", id:"ho", category:"Katakana", jlpt:"" },
+  { kanji:"マ", reading:"マ", en:"ma", id:"ma", category:"Katakana", jlpt:"" },
+  { kanji:"ミ", reading:"ミ", en:"mi", id:"mi", category:"Katakana", jlpt:"" },
+  { kanji:"ム", reading:"ム", en:"mu", id:"mu", category:"Katakana", jlpt:"" },
+  { kanji:"メ", reading:"メ", en:"me", id:"me", category:"Katakana", jlpt:"" },
+  { kanji:"モ", reading:"モ", en:"mo", id:"mo", category:"Katakana", jlpt:"" },
+  { kanji:"ヤ", reading:"ヤ", en:"ya", id:"ya", category:"Katakana", jlpt:"" },
+  { kanji:"ユ", reading:"ユ", en:"yu", id:"yu", category:"Katakana", jlpt:"" },
+  { kanji:"ヨ", reading:"ヨ", en:"yo", id:"yo", category:"Katakana", jlpt:"" },
+  { kanji:"ラ", reading:"ラ", en:"ra", id:"ra", category:"Katakana", jlpt:"" },
+  { kanji:"リ", reading:"リ", en:"ri", id:"ri", category:"Katakana", jlpt:"" },
+  { kanji:"ル", reading:"ル", en:"ru", id:"ru", category:"Katakana", jlpt:"" },
+  { kanji:"レ", reading:"レ", en:"re", id:"re", category:"Katakana", jlpt:"" },
+  { kanji:"ロ", reading:"ロ", en:"ro", id:"ro", category:"Katakana", jlpt:"" },
+  { kanji:"ワ", reading:"ワ", en:"wa", id:"wa", category:"Katakana", jlpt:"" },
+  { kanji:"ヲ", reading:"ヲ", en:"wo (particle)", id:"wo (partikel)", category:"Katakana", jlpt:"" },
+  { kanji:"ン", reading:"ン", en:"n", id:"n", category:"Katakana", jlpt:"" },
+  // katakana dakuten
+  { kanji:"ガ", reading:"ガ", en:"ga", id:"ga", category:"Katakana", jlpt:"" },
+  { kanji:"ギ", reading:"ギ", en:"gi", id:"gi", category:"Katakana", jlpt:"" },
+  { kanji:"グ", reading:"グ", en:"gu", id:"gu", category:"Katakana", jlpt:"" },
+  { kanji:"ゲ", reading:"ゲ", en:"ge", id:"ge", category:"Katakana", jlpt:"" },
+  { kanji:"ゴ", reading:"ゴ", en:"go", id:"go", category:"Katakana", jlpt:"" },
+  { kanji:"ザ", reading:"ザ", en:"za", id:"za", category:"Katakana", jlpt:"" },
+  { kanji:"ジ", reading:"ジ", en:"ji", id:"ji", category:"Katakana", jlpt:"" },
+  { kanji:"ズ", reading:"ズ", en:"zu", id:"zu", category:"Katakana", jlpt:"" },
+  { kanji:"ゼ", reading:"ゼ", en:"ze", id:"ze", category:"Katakana", jlpt:"" },
+  { kanji:"ゾ", reading:"ゾ", en:"zo", id:"zo", category:"Katakana", jlpt:"" },
+  { kanji:"ダ", reading:"ダ", en:"da", id:"da", category:"Katakana", jlpt:"" },
+  { kanji:"ヂ", reading:"ヂ", en:"ji (di)", id:"ji (di)", category:"Katakana", jlpt:"" },
+  { kanji:"ヅ", reading:"ヅ", en:"zu (du)", id:"zu (du)", category:"Katakana", jlpt:"" },
+  { kanji:"デ", reading:"デ", en:"de", id:"de", category:"Katakana", jlpt:"" },
+  { kanji:"ド", reading:"ド", en:"do", id:"do", category:"Katakana", jlpt:"" },
+  { kanji:"バ", reading:"バ", en:"ba", id:"ba", category:"Katakana", jlpt:"" },
+  { kanji:"ビ", reading:"ビ", en:"bi", id:"bi", category:"Katakana", jlpt:"" },
+  { kanji:"ブ", reading:"ブ", en:"bu", id:"bu", category:"Katakana", jlpt:"" },
+  { kanji:"ベ", reading:"ベ", en:"be", id:"be", category:"Katakana", jlpt:"" },
+  { kanji:"ボ", reading:"ボ", en:"bo", id:"bo", category:"Katakana", jlpt:"" },
+  // katakana handakuten
+  { kanji:"パ", reading:"パ", en:"pa", id:"pa", category:"Katakana", jlpt:"" },
+  { kanji:"ピ", reading:"ピ", en:"pi", id:"pi", category:"Katakana", jlpt:"" },
+  { kanji:"プ", reading:"プ", en:"pu", id:"pu", category:"Katakana", jlpt:"" },
+  { kanji:"ペ", reading:"ペ", en:"pe", id:"pe", category:"Katakana", jlpt:"" },
+  { kanji:"ポ", reading:"ポ", en:"po", id:"po", category:"Katakana", jlpt:"" },
+  // katakana yoon
+  { kanji:"キャ", reading:"キャ", en:"kya", id:"kya", category:"Katakana", jlpt:"" },
+  { kanji:"キュ", reading:"キュ", en:"kyu", id:"kyu", category:"Katakana", jlpt:"" },
+  { kanji:"キョ", reading:"キョ", en:"kyo", id:"kyo", category:"Katakana", jlpt:"" },
+  { kanji:"シャ", reading:"シャ", en:"sha", id:"sha", category:"Katakana", jlpt:"" },
+  { kanji:"シュ", reading:"シュ", en:"shu", id:"shu", category:"Katakana", jlpt:"" },
+  { kanji:"ショ", reading:"ショ", en:"sho", id:"sho", category:"Katakana", jlpt:"" },
+  { kanji:"チャ", reading:"チャ", en:"cha", id:"cha", category:"Katakana", jlpt:"" },
+  { kanji:"チュ", reading:"チュ", en:"chu", id:"chu", category:"Katakana", jlpt:"" },
+  { kanji:"チョ", reading:"チョ", en:"cho", id:"cho", category:"Katakana", jlpt:"" },
+  { kanji:"ニャ", reading:"ニャ", en:"nya", id:"nya", category:"Katakana", jlpt:"" },
+  { kanji:"ニュ", reading:"ニュ", en:"nyu", id:"nyu", category:"Katakana", jlpt:"" },
+  { kanji:"ニョ", reading:"ニョ", en:"nyo", id:"nyo", category:"Katakana", jlpt:"" },
+  { kanji:"ヒャ", reading:"ヒャ", en:"hya", id:"hya", category:"Katakana", jlpt:"" },
+  { kanji:"ヒュ", reading:"ヒュ", en:"hyu", id:"hyu", category:"Katakana", jlpt:"" },
+  { kanji:"ヒョ", reading:"ヒョ", en:"hyo", id:"hyo", category:"Katakana", jlpt:"" },
+  { kanji:"ミャ", reading:"ミャ", en:"mya", id:"mya", category:"Katakana", jlpt:"" },
+  { kanji:"ミュ", reading:"ミュ", en:"myu", id:"myu", category:"Katakana", jlpt:"" },
+  { kanji:"ミョ", reading:"ミョ", en:"myo", id:"myo", category:"Katakana", jlpt:"" },
+  { kanji:"リャ", reading:"リャ", en:"rya", id:"rya", category:"Katakana", jlpt:"" },
+  { kanji:"リュ", reading:"リュ", en:"ryu", id:"ryu", category:"Katakana", jlpt:"" },
+  { kanji:"リョ", reading:"リョ", en:"ryo", id:"ryo", category:"Katakana", jlpt:"" },
+  { kanji:"ギャ", reading:"ギャ", en:"gya", id:"gya", category:"Katakana", jlpt:"" },
+  { kanji:"ギュ", reading:"ギュ", en:"gyu", id:"gyu", category:"Katakana", jlpt:"" },
+  { kanji:"ギョ", reading:"ギョ", en:"gyo", id:"gyo", category:"Katakana", jlpt:"" },
+  { kanji:"ジャ", reading:"ジャ", en:"ja", id:"ja", category:"Katakana", jlpt:"" },
+  { kanji:"ジュ", reading:"ジュ", en:"ju", id:"ju", category:"Katakana", jlpt:"" },
+  { kanji:"ジョ", reading:"ジョ", en:"jo", id:"jo", category:"Katakana", jlpt:"" },
+  { kanji:"ビャ", reading:"ビャ", en:"bya", id:"bya", category:"Katakana", jlpt:"" },
+  { kanji:"ビュ", reading:"ビュ", en:"byu", id:"byu", category:"Katakana", jlpt:"" },
+  { kanji:"ビョ", reading:"ビョ", en:"byo", id:"byo", category:"Katakana", jlpt:"" },
+  { kanji:"ピャ", reading:"ピャ", en:"pya", id:"pya", category:"Katakana", jlpt:"" },
+  { kanji:"ピュ", reading:"ピュ", en:"pyu", id:"pyu", category:"Katakana", jlpt:"" },
+  { kanji:"ピョ", reading:"ピョ", en:"pyo", id:"pyo", category:"Katakana", jlpt:"" },
+  // === Numbers ===
+  { kanji:"一", reading:"いち", en:"One", id:"Satu", category:"Numbers", jlpt:"N5" },
+  { kanji:"二", reading:"に", en:"Two", id:"Dua", category:"Numbers", jlpt:"N5" },
+  { kanji:"三", reading:"さん", en:"Three", id:"Tiga", category:"Numbers", jlpt:"N5" },
+  { kanji:"四", reading:"し/よん", en:"Four", id:"Empat", category:"Numbers", jlpt:"N5" },
+  { kanji:"五", reading:"ご", en:"Five", id:"Lima", category:"Numbers", jlpt:"N5" },
+  { kanji:"六", reading:"ろく", en:"Six", id:"Enam", category:"Numbers", jlpt:"N5" },
+  { kanji:"七", reading:"しち/なな", en:"Seven", id:"Tujuh", category:"Numbers", jlpt:"N5" },
+  { kanji:"八", reading:"はち", en:"Eight", id:"Delapan", category:"Numbers", jlpt:"N5" },
+  { kanji:"九", reading:"く/きゅう", en:"Nine", id:"Sembilan", category:"Numbers", jlpt:"N5" },
+  { kanji:"十", reading:"じゅう", en:"Ten", id:"Sepuluh", category:"Numbers", jlpt:"N5" },
+  { kanji:"百", reading:"ひゃく", en:"Hundred", id:"Seratus", category:"Numbers", jlpt:"N5" },
+  { kanji:"千", reading:"せん", en:"Thousand", id:"Seribu", category:"Numbers", jlpt:"N5" },
+  { kanji:"万", reading:"まん", en:"Ten thousand", id:"Sepuluh ribu", category:"Numbers", jlpt:"N5" },
+  { kanji:"十一", reading:"じゅういち", en:"Eleven", id:"Sebelas", category:"Numbers", jlpt:"N5" },
+  { kanji:"十二", reading:"じゅうに", en:"Twelve", id:"Dua belas", category:"Numbers", jlpt:"N5" },
+  { kanji:"二十", reading:"にじゅう", en:"Twenty", id:"Dua puluh", category:"Numbers", jlpt:"N5" },
+  { kanji:"三十", reading:"さんじゅう", en:"Thirty", id:"Tiga puluh", category:"Numbers", jlpt:"N5" },
+  { kanji:"五十", reading:"ごじゅう", en:"Fifty", id:"Lima puluh", category:"Numbers", jlpt:"N5" },
+  { kanji:"一つ", reading:"ひとつ", en:"One thing", id:"Satu (benda)", category:"Numbers", jlpt:"N5" },
+  { kanji:"二つ", reading:"ふたつ", en:"Two things", id:"Dua (benda)", category:"Numbers", jlpt:"N5" },
+  { kanji:"三つ", reading:"みっつ", en:"Three things", id:"Tiga (benda)", category:"Numbers", jlpt:"N5" },
+  { kanji:"～枚", reading:"まい", en:"Counter for flat things", id:"Satuan benda tipis/datar", category:"Numbers", jlpt:"N5" },
+  { kanji:"～本", reading:"ほん", en:"Counter for long things", id:"Satuan benda panjang", category:"Numbers", jlpt:"N5" },
+  { kanji:"～冊", reading:"さつ", en:"Counter for books", id:"Satuan buku", category:"Numbers", jlpt:"N5" },
+  { kanji:"～台", reading:"だい", en:"Counter for machines/vehicles", id:"Satuan mesin/kendaraan", category:"Numbers", jlpt:"N5" },
+  { kanji:"～回", reading:"かい", en:"Counter for times/occurrences", id:"Satuan frekuensi (kali)", category:"Numbers", jlpt:"N5" },
+  { kanji:"～階", reading:"かい", en:"Counter for floors", id:"Satuan lantai gedung", category:"Numbers", jlpt:"N5" },
+  { kanji:"～人", reading:"にん/り", en:"Counter for people", id:"Satuan orang", category:"Numbers", jlpt:"N5" },
+  { kanji:"～円", reading:"えん", en:"Yen (currency)", id:"Yen", category:"Numbers", jlpt:"N5" },
+  // === JLPT N5 Vocabulary ===
+  { kanji:"食べる", reading:"たべる", en:"To eat", id:"Makan", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"飲む", reading:"のむ", en:"To drink", id:"Minum", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"行く", reading:"いく", en:"To go", id:"Pergi", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"来る", reading:"くる", en:"To come", id:"Datang", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"見る", reading:"みる", en:"To see / watch", id:"Melihat / menonton", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"聞く", reading:"きく", en:"To listen / ask", id:"Mendengar / bertanya", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"話す", reading:"はなす", en:"To speak", id:"Berbicara", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"読む", reading:"よむ", en:"To read", id:"Membaca", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"書く", reading:"かく", en:"To write", id:"Menulis", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"買う", reading:"かう", en:"To buy", id:"Membeli", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"売る", reading:"うる", en:"To sell", id:"Menjual", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"寝る", reading:"ねる", en:"To sleep", id:"Tidur", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"起きる", reading:"おきる", en:"To wake up", id:"Bangun tidur", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"帰る", reading:"かえる", en:"To return home", id:"Pulang", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"働く", reading:"はたらく", en:"To work", id:"Bekerja", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"勉強する", reading:"べんきょうする", en:"To study", id:"Belajar", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"大きい", reading:"おおきい", en:"Big / large", id:"Besar", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"小さい", reading:"ちいさい", en:"Small / little", id:"Kecil", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"新しい", reading:"あたらしい", en:"New", id:"Baru", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"古い", reading:"ふるい", en:"Old", id:"Tua / lama", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"高い", reading:"たかい", en:"High / expensive", id:"Tinggi / mahal", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"安い", reading:"やすい", en:"Cheap / inexpensive", id:"Murah", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"いい", reading:"いい", en:"Good / fine", id:"Baik / bagus", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"悪い", reading:"わるい", en:"Bad", id:"Buruk / jelek", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"暑い", reading:"あつい", en:"Hot (weather)", id:"Panas (cuaca)", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"寒い", reading:"さむい", en:"Cold", id:"Dingin", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"学校", reading:"がっこう", en:"School", id:"Sekolah", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"先生", reading:"せんせい", en:"Teacher", id:"Guru", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"学生", reading:"がくせい", en:"Student", id:"Siswa / mahasiswa", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"友達", reading:"ともだち", en:"Friend", id:"Teman", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"家族", reading:"かぞく", en:"Family", id:"Keluarga", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"お父さん", reading:"おとうさん", en:"Father (polite)", id:"Ayah (sopan)", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"お母さん", reading:"おかあさん", en:"Mother (polite)", id:"Ibu (sopan)", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"水", reading:"みず", en:"Water", id:"Air", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"ご飯", reading:"ごはん", en:"Rice / meal", id:"Nasi / makan", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"今日", reading:"きょう", en:"Today", id:"Hari ini", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"明日", reading:"あした", en:"Tomorrow", id:"Besok", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"昨日", reading:"きのう", en:"Yesterday", id:"Kemarin", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"今", reading:"いま", en:"Now", id:"Sekarang", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"何時", reading:"なんじ", en:"What time?", id:"Jam berapa?", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"どこ", reading:"どこ", en:"Where?", id:"Di mana?", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"なに", reading:"なに", en:"What?", id:"Apa?", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"だれ", reading:"だれ", en:"Who?", id:"Siapa?", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  { kanji:"いくら", reading:"いくら", en:"How much?", id:"Berapa harga?", category:"JLPT N5 Vocabulary", jlpt:"N5" },
+  // === JLPT N4 Vocabulary ===
+  { kanji:"起こす", reading:"おこす", en:"To wake someone up", id:"Membangunkan orang", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"遅れる", reading:"おくれる", en:"To be late", id:"Terlambat", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"始まる", reading:"はじまる", en:"To begin (intrans.)", id:"Dimulai", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"終わる", reading:"おわる", en:"To end (intrans.)", id:"Berakhir / selesai", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"続ける", reading:"つづける", en:"To continue (trans.)", id:"Melanjutkan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"決める", reading:"きめる", en:"To decide", id:"Memutuskan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"覚える", reading:"おぼえる", en:"To memorize / remember", id:"Menghafal / mengingat", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"忘れる", reading:"わすれる", en:"To forget", id:"Lupa", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"考える", reading:"かんがえる", en:"To think / consider", id:"Berpikir / mempertimbangkan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"説明する", reading:"せつめいする", en:"To explain", id:"Menjelaskan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"準備する", reading:"じゅんびする", en:"To prepare", id:"Mempersiapkan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"練習する", reading:"れんしゅうする", en:"To practice", id:"Berlatih", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"結婚する", reading:"けっこんする", en:"To get married", id:"Menikah", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"卒業する", reading:"そつぎょうする", en:"To graduate", id:"Lulus / wisuda", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"心配する", reading:"しんぱいする", en:"To worry", id:"Mengkhawatirkan / khawatir", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"大切", reading:"たいせつ", en:"Important / precious", id:"Penting / berharga", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"必要", reading:"ひつよう", en:"Necessary / need", id:"Perlu / kebutuhan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"自由", reading:"じゆう", en:"Freedom", id:"Kebebasan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"健康", reading:"けんこう", en:"Health", id:"Kesehatan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"生活", reading:"せいかつ", en:"Daily life", id:"Kehidupan sehari-hari", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"社会", reading:"しゃかい", en:"Society", id:"Masyarakat", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"文化", reading:"ぶんか", en:"Culture", id:"Budaya", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"世界", reading:"せかい", en:"World", id:"Dunia", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"意見", reading:"いけん", en:"Opinion", id:"Pendapat", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"質問", reading:"しつもん", en:"Question", id:"Pertanyaan", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"お土産", reading:"おみやげ", en:"Souvenir", id:"Oleh-oleh", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"写真", reading:"しゃしん", en:"Photograph", id:"Foto", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"映画館", reading:"えいがかん", en:"Cinema", id:"Bioskop", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"インターネット", reading:"インターネット", en:"Internet", id:"Internet", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  { kanji:"スマホ", reading:"スマホ", en:"Smartphone", id:"Ponsel pintar", category:"JLPT N4 Vocabulary", jlpt:"N4" },
+  // === JLPT N3 Vocabulary ===
+  { kanji:"増える", reading:"ふえる", en:"To increase", id:"Bertambah / meningkat", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"減る", reading:"へる", en:"To decrease", id:"Berkurang / menurun", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"続く", reading:"つづく", en:"To continue", id:"Berlanjut", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"変わる", reading:"かわる", en:"To change", id:"Berubah", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"起こる", reading:"おこる", en:"To occur / happen", id:"Terjadi", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"助ける", reading:"たすける", en:"To help / save", id:"Membantu / menyelamatkan", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"守る", reading:"まもる", en:"To protect", id:"Melindungi / menjaga", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"勝つ", reading:"かつ", en:"To win", id:"Menang", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"負ける", reading:"まける", en:"To lose", id:"Kalah", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"謝る", reading:"あやまる", en:"To apologize", id:"Meminta maaf", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"比べる", reading:"くらべる", en:"To compare", id:"Membandingkan", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"調べる", reading:"しらべる", en:"To investigate", id:"Memeriksa / menyelidiki", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"驚く", reading:"おどろく", en:"To be surprised", id:"Terkejut", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"複雑な", reading:"ふくざつな", en:"Complicated", id:"Rumit / kompleks", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"重要な", reading:"じゅうような", en:"Important", id:"Penting", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"時代", reading:"じだい", en:"Era / period", id:"Era / zaman", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"歴史", reading:"れきし", en:"History", id:"Sejarah", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"情報", reading:"じょうほう", en:"Information", id:"Informasi", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"状況", reading:"じょうきょう", en:"Situation", id:"Situasi / keadaan", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"責任", reading:"せきにん", en:"Responsibility", id:"Tanggung jawab", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"理解", reading:"りかい", en:"Understanding", id:"Pemahaman", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"判断", reading:"はんだん", en:"Judgment / decision", id:"Penilaian / keputusan", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"記憶", reading:"きおく", en:"Memory", id:"Ingatan / memori", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  { kanji:"信頼", reading:"しんらい", en:"Trust", id:"Kepercayaan", category:"JLPT N3 Vocabulary", jlpt:"N3" },
+  // === JLPT N5 Kanji ===
+  { kanji:"日", reading:"にち・ひ", en:"Day / sun", id:"Hari / matahari", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"月", reading:"つき・げつ", en:"Moon / month", id:"Bulan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"火", reading:"ひ・か", en:"Fire", id:"Api", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"水", reading:"みず・すい", en:"Water", id:"Air", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"木", reading:"き・もく", en:"Tree / wood", id:"Pohon / kayu", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"金", reading:"かね・きん", en:"Gold / money", id:"Emas / uang", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"土", reading:"つち・ど", en:"Earth / soil", id:"Tanah", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"山", reading:"やま・さん", en:"Mountain", id:"Gunung", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"川", reading:"かわ・せん", en:"River", id:"Sungai", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"年", reading:"とし・ねん", en:"Year", id:"Tahun", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"時", reading:"とき・じ", en:"Time / hour", id:"Waktu / jam", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"人", reading:"ひと・じん", en:"Person", id:"Orang", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"父", reading:"ちち・ふ", en:"Father", id:"Ayah", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"母", reading:"はは・ぼ", en:"Mother", id:"Ibu", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"子", reading:"こ・し", en:"Child", id:"Anak", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"男", reading:"おとこ・だん", en:"Man / male", id:"Pria / laki-laki", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"女", reading:"おんな・じょ", en:"Woman / female", id:"Wanita / perempuan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"一", reading:"いち・ひと", en:"One", id:"Satu", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"二", reading:"に・ふた", en:"Two", id:"Dua", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"三", reading:"さん・み", en:"Three", id:"Tiga", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"四", reading:"し・よん", en:"Four", id:"Empat", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"五", reading:"ご・いつ", en:"Five", id:"Lima", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"六", reading:"ろく・む", en:"Six", id:"Enam", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"七", reading:"しち・なな", en:"Seven", id:"Tujuh", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"八", reading:"はち・や", en:"Eight", id:"Delapan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"九", reading:"く・きゅう", en:"Nine", id:"Sembilan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"十", reading:"じゅう・とお", en:"Ten", id:"Sepuluh", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"百", reading:"ひゃく", en:"Hundred", id:"Seratus", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"千", reading:"せん", en:"Thousand", id:"Seribu", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"上", reading:"うえ・じょう", en:"Above / up", id:"Atas", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"下", reading:"した・か", en:"Below / down", id:"Bawah", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"中", reading:"なか・ちゅう", en:"Inside / middle", id:"Dalam / tengah", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"大", reading:"おお・だい", en:"Big / large", id:"Besar", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"小", reading:"ちい・しょう", en:"Small / little", id:"Kecil", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"口", reading:"くち・こう", en:"Mouth", id:"Mulut", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"手", reading:"て・しゅ", en:"Hand", id:"Tangan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"目", reading:"め・もく", en:"Eye", id:"Mata", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"耳", reading:"みみ・じ", en:"Ear", id:"Telinga", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"足", reading:"あし・そく", en:"Foot / leg", id:"Kaki", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"国", reading:"くに・こく", en:"Country", id:"Negara", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"学", reading:"まな・がく", en:"Study / learn", id:"Belajar", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"校", reading:"こう", en:"School", id:"Sekolah", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"生", reading:"いき・せい", en:"Life / birth", id:"Hidup / lahir", category:"JLPT N5 Kanji", jlpt:"N5" },
+  { kanji:"先", reading:"さき・せん", en:"Before / ahead", id:"Sebelumnya / depan", category:"JLPT N5 Kanji", jlpt:"N5" },
+  // === JLPT N4 Kanji ===
+  { kanji:"駅", reading:"えき", en:"Station", id:"Stasiun", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"道", reading:"みち・どう", en:"Road / way", id:"Jalan / cara", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"店", reading:"みせ・てん", en:"Shop / store", id:"Toko", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"銀", reading:"ぎん", en:"Silver", id:"Perak", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"行", reading:"い・こう", en:"Go / conduct", id:"Pergi / melakukan", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"来", reading:"く・らい", en:"Come", id:"Datang", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"帰", reading:"かえ・き", en:"Return", id:"Kembali", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"食", reading:"た・しょく", en:"Food / eat", id:"Makanan / makan", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"飲", reading:"の・いん", en:"Drink", id:"Minum", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"買", reading:"か・ばい", en:"Buy", id:"Membeli", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"売", reading:"う・ばい", en:"Sell", id:"Menjual", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"読", reading:"よ・どく", en:"Read", id:"Membaca", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"書", reading:"か・しょ", en:"Write", id:"Menulis", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"聞", reading:"き・ぶん", en:"Listen / ask", id:"Mendengar / bertanya", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"話", reading:"はな・わ", en:"Talk / story", id:"Berbicara / cerita", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"見", reading:"み・けん", en:"See / look", id:"Melihat", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"思", reading:"おも・し", en:"Think / feel", id:"Berpikir / merasa", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"知", reading:"し・ち", en:"Know", id:"Mengetahui", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"使", reading:"つか・し", en:"Use", id:"Menggunakan", category:"JLPT N4 Kanji", jlpt:"N4" },
+  { kanji:"作", reading:"つく・さく", en:"Make / create", id:"Membuat", category:"JLPT N4 Kanji", jlpt:"N4" },
+  // === JLPT N3 Kanji ===
+  { kanji:"議", reading:"ぎ", en:"Deliberation / discuss", id:"Musyawarah / diskusi", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"論", reading:"ろん", en:"Argument / theory", id:"Argumen / teori", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"経", reading:"けい・きょう", en:"Pass through / manage", id:"Melewati / mengelola", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"済", reading:"す・さい", en:"Complete / settle", id:"Selesai / menyelesaikan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"産", reading:"う・さん", en:"Give birth / produce", id:"Melahirkan / menghasilkan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"業", reading:"ぎょう", en:"Business / work", id:"Bisnis / pekerjaan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"技", reading:"わざ・ぎ", en:"Skill / technique", id:"Keahlian / teknik", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"術", reading:"じゅつ", en:"Art / technique", id:"Seni / teknik", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"研", reading:"けん", en:"Polish / study", id:"Mengasah / mempelajari", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"究", reading:"きゅう", en:"Research", id:"Penelitian", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"感", reading:"かん", en:"Feel / sense", id:"Merasakan / perasaan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"情", reading:"じょう", en:"Emotion / feeling", id:"Emosi / perasaan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"愛", reading:"あい", en:"Love", id:"Cinta", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"希", reading:"き", en:"Hope / rare", id:"Harapan / jarang", category:"JLPT N3 Kanji", jlpt:"N3" },
+  { kanji:"望", reading:"のぞ・ぼう", en:"Hope / desire", id:"Harapan / keinginan", category:"JLPT N3 Kanji", jlpt:"N3" },
+  // === Daily Conversation ===
+  { kanji:"おはようございます", reading:"おはようございます", en:"Good morning", id:"Selamat pagi", category:"Daily Conversation", jlpt:"" },
+  { kanji:"こんにちは", reading:"こんにちは", en:"Good afternoon / Hello", id:"Selamat siang / Halo", category:"Daily Conversation", jlpt:"" },
+  { kanji:"こんばんは", reading:"こんばんは", en:"Good evening", id:"Selamat malam", category:"Daily Conversation", jlpt:"" },
+  { kanji:"おやすみなさい", reading:"おやすみなさい", en:"Good night", id:"Selamat tidur", category:"Daily Conversation", jlpt:"" },
+  { kanji:"ありがとうございます", reading:"ありがとうございます", en:"Thank you very much", id:"Terima kasih banyak", category:"Daily Conversation", jlpt:"" },
+  { kanji:"すみません", reading:"すみません", en:"Excuse me / I'm sorry", id:"Permisi / Maaf", category:"Daily Conversation", jlpt:"" },
+  { kanji:"はじめまして", reading:"はじめまして", en:"Nice to meet you", id:"Senang bertemu Anda", category:"Daily Conversation", jlpt:"" },
+  { kanji:"よろしくお願いします", reading:"よろしくおねがいします", en:"Please treat me well", id:"Mohon bantuannya", category:"Daily Conversation", jlpt:"" },
+  { kanji:"いただきます", reading:"いただきます", en:"Let's eat (before meal)", id:"Selamat makan", category:"Daily Conversation", jlpt:"" },
+  { kanji:"ごちそうさまでした", reading:"ごちそうさまでした", en:"Thank you for the meal", id:"Terima kasih atas makanannya", category:"Daily Conversation", jlpt:"" },
+  { kanji:"大丈夫ですか？", reading:"だいじょうぶですか？", en:"Are you alright?", id:"Apakah Anda baik-baik saja?", category:"Daily Conversation", jlpt:"" },
+  { kanji:"ゆっくり話してください", reading:"ゆっくりはなしてください", en:"Please speak slowly", id:"Tolong bicara pelan-pelan", category:"Daily Conversation", jlpt:"" },
+  { kanji:"もう一度お願いします", reading:"もういちどおねがいします", en:"Please say it again", id:"Tolong ulangi lagi", category:"Daily Conversation", jlpt:"" },
+  { kanji:"お会計をお願いします", reading:"おかいけいをおねがいします", en:"The check please", id:"Tolong tagihannya", category:"Daily Conversation", jlpt:"" },
+  { kanji:"助けてください！", reading:"たすけてください！", en:"Please help me!", id:"Tolong bantu saya!", category:"Daily Conversation", jlpt:"" },
+  { kanji:"さようなら", reading:"さようなら", en:"Goodbye", id:"Selamat tinggal", category:"Daily Conversation", jlpt:"" },
+  // === Verbs ===
+  { kanji:"会う", reading:"あう", en:"To meet", id:"Bertemu", category:"Verbs", jlpt:"N5" },
+  { kanji:"開ける", reading:"あける", en:"To open", id:"Membuka", category:"Verbs", jlpt:"N5" },
+  { kanji:"上がる", reading:"あがる", en:"To go up / rise", id:"Naik", category:"Verbs", jlpt:"N5" },
+  { kanji:"遊ぶ", reading:"あそぶ", en:"To play", id:"Bermain", category:"Verbs", jlpt:"N5" },
+  { kanji:"洗う", reading:"あらう", en:"To wash", id:"Mencuci", category:"Verbs", jlpt:"N5" },
+  { kanji:"言う", reading:"いう", en:"To say", id:"Mengatakan", category:"Verbs", jlpt:"N5" },
+  { kanji:"急ぐ", reading:"いそぐ", en:"To hurry", id:"Tergesa-gesa", category:"Verbs", jlpt:"N5" },
+  { kanji:"入る", reading:"はいる", en:"To enter", id:"Masuk", category:"Verbs", jlpt:"N5" },
+  { kanji:"泳ぐ", reading:"およぐ", en:"To swim", id:"Berenang", category:"Verbs", jlpt:"N5" },
+  { kanji:"降りる", reading:"おりる", en:"To get off / descend", id:"Turun", category:"Verbs", jlpt:"N5" },
+  { kanji:"送る", reading:"おくる", en:"To send", id:"Mengirim", category:"Verbs", jlpt:"N4" },
+  { kanji:"終わる", reading:"おわる", en:"To end", id:"Berakhir", category:"Verbs", jlpt:"N4" },
+  { kanji:"変える", reading:"かえる", en:"To change (trans.)", id:"Mengubah", category:"Verbs", jlpt:"N4" },
+  { kanji:"貸す", reading:"かす", en:"To lend", id:"Meminjamkan", category:"Verbs", jlpt:"N4" },
+  { kanji:"借りる", reading:"かりる", en:"To borrow", id:"Meminjam", category:"Verbs", jlpt:"N4" },
+  { kanji:"切る", reading:"きる", en:"To cut", id:"Memotong", category:"Verbs", jlpt:"N4" },
+  { kanji:"消す", reading:"けす", en:"To erase / turn off", id:"Menghapus / mematikan", category:"Verbs", jlpt:"N4" },
+  { kanji:"込む", reading:"こむ", en:"To be crowded", id:"Padat / ramai", category:"Verbs", jlpt:"N4" },
+  { kanji:"死ぬ", reading:"しぬ", en:"To die", id:"Mati / meninggal", category:"Verbs", jlpt:"N4" },
+  { kanji:"閉める", reading:"しめる", en:"To close", id:"Menutup", category:"Verbs", jlpt:"N4" },
+  // === Adjectives ===
+  { kanji:"明るい", reading:"あかるい", en:"Bright / cheerful", id:"Cerah / ceria", category:"Adjectives", jlpt:"N5" },
+  { kanji:"暗い", reading:"くらい", en:"Dark / gloomy", id:"Gelap / murung", category:"Adjectives", jlpt:"N5" },
+  { kanji:"面白い", reading:"おもしろい", en:"Interesting / funny", id:"Menarik / lucu", category:"Adjectives", jlpt:"N5" },
+  { kanji:"難しい", reading:"むずかしい", en:"Difficult", id:"Sulit / susah", category:"Adjectives", jlpt:"N5" },
+  { kanji:"易しい", reading:"やさしい", en:"Easy", id:"Mudah", category:"Adjectives", jlpt:"N5" },
+  { kanji:"楽しい", reading:"たのしい", en:"Fun / enjoyable", id:"Menyenangkan", category:"Adjectives", jlpt:"N5" },
+  { kanji:"悲しい", reading:"かなしい", en:"Sad", id:"Sedih", category:"Adjectives", jlpt:"N5" },
+  { kanji:"嬉しい", reading:"うれしい", en:"Happy / glad", id:"Senang / gembira", category:"Adjectives", jlpt:"N5" },
+  { kanji:"怖い", reading:"こわい", en:"Scary / frightening", id:"Menakutkan / takut", category:"Adjectives", jlpt:"N5" },
+  { kanji:"痛い", reading:"いたい", en:"Painful", id:"Sakit / nyeri", category:"Adjectives", jlpt:"N5" },
+  { kanji:"速い", reading:"はやい", en:"Fast / quick", id:"Cepat", category:"Adjectives", jlpt:"N5" },
+  { kanji:"遅い", reading:"おそい", en:"Slow / late", id:"Lambat / terlambat", category:"Adjectives", jlpt:"N5" },
+  { kanji:"長い", reading:"ながい", en:"Long", id:"Panjang", category:"Adjectives", jlpt:"N5" },
+  { kanji:"短い", reading:"みじかい", en:"Short", id:"Pendek", category:"Adjectives", jlpt:"N5" },
+  { kanji:"広い", reading:"ひろい", en:"Wide / spacious", id:"Luas / lebar", category:"Adjectives", jlpt:"N5" },
+  { kanji:"狭い", reading:"せまい", en:"Narrow / cramped", id:"Sempit", category:"Adjectives", jlpt:"N5" },
+  { kanji:"重い", reading:"おもい", en:"Heavy", id:"Berat", category:"Adjectives", jlpt:"N5" },
+  { kanji:"軽い", reading:"かるい", en:"Light (weight)", id:"Ringan", category:"Adjectives", jlpt:"N5" },
+  { kanji:"若い", reading:"わかい", en:"Young", id:"Muda", category:"Adjectives", jlpt:"N5" },
+  { kanji:"丁寧な", reading:"ていねいな", en:"Polite / careful", id:"Sopan / teliti", category:"Adjectives", jlpt:"N4" },
+  { kanji:"真剣な", reading:"しんけんな", en:"Serious / earnest", id:"Serius / sungguh-sungguh", category:"Adjectives", jlpt:"N4" },
+  { kanji:"複雑な", reading:"ふくざつな", en:"Complicated", id:"Rumit / kompleks", category:"Adjectives", jlpt:"N3" },
+  { kanji:"正確な", reading:"せいかくな", en:"Accurate / precise", id:"Akurat / tepat", category:"Adjectives", jlpt:"N3" },
+  // === Nouns ===
+  { kanji:"家", reading:"いえ/うち", en:"House / home", id:"Rumah", category:"Nouns", jlpt:"N5" },
+  { kanji:"部屋", reading:"へや", en:"Room", id:"Kamar / ruangan", category:"Nouns", jlpt:"N5" },
+  { kanji:"車", reading:"くるま", en:"Car", id:"Mobil", category:"Nouns", jlpt:"N5" },
+  { kanji:"電車", reading:"でんしゃ", en:"Train", id:"Kereta", category:"Nouns", jlpt:"N5" },
+  { kanji:"飛行機", reading:"ひこうき", en:"Airplane", id:"Pesawat terbang", category:"Nouns", jlpt:"N4" },
+  { kanji:"食べ物", reading:"たべもの", en:"Food", id:"Makanan", category:"Nouns", jlpt:"N5" },
+  { kanji:"飲み物", reading:"のみもの", en:"Drink / beverage", id:"Minuman", category:"Nouns", jlpt:"N5" },
+  { kanji:"天気", reading:"てんき", en:"Weather", id:"Cuaca", category:"Nouns", jlpt:"N5" },
+  { kanji:"頭", reading:"あたま", en:"Head", id:"Kepala", category:"Nouns", jlpt:"N5" },
+  { kanji:"顔", reading:"かお", en:"Face", id:"Wajah / muka", category:"Nouns", jlpt:"N5" },
+  { kanji:"名前", reading:"なまえ", en:"Name", id:"Nama", category:"Nouns", jlpt:"N5" },
+  { kanji:"時間", reading:"じかん", en:"Time", id:"Waktu", category:"Nouns", jlpt:"N5" },
+  { kanji:"お金", reading:"おかね", en:"Money", id:"Uang", category:"Nouns", jlpt:"N5" },
+  { kanji:"仕事", reading:"しごと", en:"Work / job", id:"Pekerjaan", category:"Nouns", jlpt:"N4" },
+  { kanji:"趣味", reading:"しゅみ", en:"Hobby", id:"Hobi", category:"Nouns", jlpt:"N4" },
+  { kanji:"夢", reading:"ゆめ", en:"Dream", id:"Mimpi / impian", category:"Nouns", jlpt:"N4" },
+  { kanji:"経験", reading:"けいけん", en:"Experience", id:"Pengalaman", category:"Nouns", jlpt:"N4" },
+  { kanji:"意味", reading:"いみ", en:"Meaning", id:"Arti / makna", category:"Nouns", jlpt:"N4" },
+  { kanji:"理由", reading:"りゆう", en:"Reason", id:"Alasan", category:"Nouns", jlpt:"N4" },
+  { kanji:"希望", reading:"きぼう", en:"Hope / wish", id:"Harapan / keinginan", category:"Nouns", jlpt:"N3" },
+];
+
+// =====================================================
+// CATEGORY METADATA
+// =====================================================
+const CAT_META = {
+  "Hiragana":            { icon:"ひ", desc:"Alfabet Hiragana dasar" },
+  "Katakana":            { icon:"カ", desc:"Alfabet Katakana dasar" },
+  "JLPT N5 Vocabulary":  { icon:"📗", desc:"Kosakata JLPT level N5" },
+  "JLPT N4 Vocabulary":  { icon:"📘", desc:"Kosakata JLPT level N4" },
+  "JLPT N3 Vocabulary":  { icon:"📙", desc:"Kosakata JLPT level N3" },
+  "JLPT N5 Kanji":       { icon:"漢", desc:"Kanji JLPT level N5" },
+  "JLPT N4 Kanji":       { icon:"字", desc:"Kanji JLPT level N4" },
+  "JLPT N3 Kanji":       { icon:"文", desc:"Kanji JLPT level N3" },
+  "Daily Conversation":  { icon:"💬", desc:"Percakapan sehari-hari" },
+  "Numbers":             { icon:"🔢", desc:"Angka dan bilangan" },
+  "Verbs":               { icon:"🏃", desc:"Kata kerja" },
+  "Adjectives":          { icon:"🎨", desc:"Kata sifat" },
+  "Nouns":               { icon:"🧩", desc:"Kata benda" },
+};
+
+// =====================================================
+// AUTH — API calls to backend server
+// =====================================================
+// AUTH — API calls to backend (JWT-based)
+// =====================================================
+const API = ""; // same origin — server.js serves this file at /
+
+let currentUser = null; // { username, displayName, isGuest }
+
+// ── JWT token helpers ─────────────────────────────
+function getToken()       { try { return localStorage.getItem("jpfc_token"); } catch(e) { return null; } }
+function saveToken(token) { try { localStorage.setItem("jpfc_token", token); } catch(e) {} }
+function clearToken()     { try { localStorage.removeItem("jpfc_token"); localStorage.removeItem("jpfc_session"); } catch(e) {} }
+
+// ── Generic fetch helpers ─────────────────────────
+async function apiPost(endpoint, body, auth = false) {
+  const headers = { "Content-Type": "application/json" };
+  if (auth) headers["Authorization"] = "Bearer " + getToken();
+  const res  = await fetch(API + endpoint, { method: "POST", headers, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Server error");
+  return data;
+}
+
+async function apiDelete(endpoint, body) {
+  const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + getToken() };
+  const res  = await fetch(API + endpoint, { method: "DELETE", headers, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Server error");
+  return data;
+}
+
+async function apiGet(endpoint, auth = false) {
+  const headers = {};
+  if (auth) headers["Authorization"] = "Bearer " + getToken();
+  const res  = await fetch(API + endpoint, { method: "GET", headers });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Server error");
+  return data;
+}
+
+// ── Server health check ────────────────────────────
+async function checkServer() {
+  const el = document.getElementById("serverStatus");
+  try {
+    const res = await fetch(API + "/api/accounts");
+    if (res.ok) {
+      const data = await res.json();
+      el.textContent = "✅ Terhubung ke MongoDB Atlas — " + data.count + " akun terdaftar";
+      el.className = "server-status online";
+    } else { throw new Error(); }
+  } catch {
+    el.textContent = "⚠️ Server tidak terdeteksi. Jalankan: node server.js";
+    el.className = "server-status offline";
+  }
+}
+
+// ── Tab switching ──────────────────────────────────
+function switchAuthTab(tab) {
+  document.getElementById("tabLogin").classList.toggle("active", tab === "login");
+  document.getElementById("tabRegister").classList.toggle("active", tab === "register");
+  document.getElementById("formLogin").classList.toggle("active", tab === "login");
+  document.getElementById("formRegister").classList.toggle("active", tab === "register");
+  document.getElementById("loginErr").textContent = "";
+  document.getElementById("registerErr").textContent = "";
+}
+
+// ── Login ──────────────────────────────────────────
+async function doLogin() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const errEl    = document.getElementById("loginErr");
+  if (!username || !password) { errEl.textContent = "Username dan password wajib diisi."; return; }
+  try {
+    const data = await apiPost("/api/login", { username, password });
+    saveToken(data.token);
+    document.getElementById("loginPassword").value = "";
+    hideLoginOverlay();
+    activateUser(data.username, data.displayName, false);
+    showToast("Selamat datang, " + data.displayName + "! 👋");
+  } catch (e) {
+    errEl.textContent = e.message;
+  }
+}
+
+// ── Register ───────────────────────────────────────
+async function doRegister() {
+  const username    = document.getElementById("regUsername").value.trim();
+  const displayName = document.getElementById("regDisplayName").value.trim();
+  const password    = document.getElementById("regPassword").value;
+  const password2   = document.getElementById("regPassword2").value;
+  const errEl = document.getElementById("registerErr");
+  if (!username || !displayName || !password || !password2) { errEl.textContent = "Semua field wajib diisi."; return; }
+  if (password !== password2) { errEl.textContent = "Konfirmasi password tidak cocok."; return; }
+  if (password.length < 6)   { errEl.textContent = "Password minimal 6 karakter."; return; }
+  try {
+    const data = await apiPost("/api/register", { username, displayName, password });
+    saveToken(data.token);
+    document.getElementById("regPassword").value = "";
+    document.getElementById("regPassword2").value = "";
+    hideLoginOverlay();
+    activateUser(data.username, data.displayName, false);
+    showToast("Akun berhasil dibuat! Selamat belajar, " + data.displayName + " 🎉");
+  } catch (e) {
+    errEl.textContent = e.message;
+  }
+}
+
+// ── Guest Login ────────────────────────────────────
+function doGuestLogin() {
+  hideLoginOverlay();
+  activateUser("guest", "Tamu", true);
+  showToast("Melanjutkan sebagai Tamu. Progress tidak akan tersimpan.");
+}
+
+// ── Activate session after login/register ──────────
+function activateUser(username, displayName, isGuest) {
+  currentUser = { username, displayName, isGuest: !!isGuest };
+  if (!isGuest) {
+    try { localStorage.setItem("jpfc_session", username); } catch(e) {}
+  }
+  state.mastered = {};
+  state.selectedCategory = "JLPT N5 Vocabulary";
+  state.cardIndex = 0;
+  state.settings = { darkMode: false, showJlptBadge: true, autoFlip: false, audioEnabled: true };
+  loadState();
+  updateNavUser();
+  applyDark();
+  buildDeck();
+  renderHome(); renderCategories(); renderProgress(); renderSettings(); renderQuizSetup();
+  showPage("home");
+}
+
+// ── Nav user pill ──────────────────────────────────
+function updateNavUser() {
+  const pill   = document.getElementById("navUserPill");
+  const avatar = document.getElementById("navUserAvatar");
+  const nameEl = document.getElementById("navUserName");
+  if (currentUser) {
+    pill.style.display = "flex";
+    avatar.textContent = currentUser.isGuest ? "👤" : currentUser.displayName.charAt(0).toUpperCase();
+    nameEl.textContent = currentUser.isGuest ? "Tamu" : currentUser.displayName;
+  } else {
+    pill.style.display = "none";
+  }
+}
+
+// ── Logout ─────────────────────────────────────────
+function doLogout() {
+  if (!confirm("Yakin ingin logout?")) return;
+  saveState();
+  currentUser = null;
+  clearToken();
+  showLoginOverlay();
+}
+
+// ── Show / Hide overlay ────────────────────────────
+function showLoginOverlay() {
+  document.getElementById("loginOverlay").classList.remove("hidden");
+  document.getElementById("loginUsername").value = "";
+  document.getElementById("loginPassword").value = "";
+  document.getElementById("loginErr").textContent = "";
+  document.getElementById("regUsername").value = "";
+  document.getElementById("regDisplayName").value = "";
+  document.getElementById("regPassword").value = "";
+  document.getElementById("regPassword2").value = "";
+  document.getElementById("registerErr").textContent = "";
+  switchAuthTab("login");
+  checkServer();
+}
+function hideLoginOverlay() {
+  document.getElementById("loginOverlay").classList.add("hidden");
+}
+
+// Enter-key support
+document.getElementById("loginPassword").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+document.getElementById("loginUsername").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+document.getElementById("regPassword2").addEventListener("keydown",  e => { if (e.key === "Enter") doRegister(); });
+
+// ── Change Password ────────────────────────────────
+function showChangePassword() {
+  if (currentUser && currentUser.isGuest) { showToast("Tamu tidak bisa mengubah password."); return; }
+  const m = document.getElementById("changePwModal");
+  m.style.display = "flex";
+  document.getElementById("cpOldPw").value = "";
+  document.getElementById("cpNewPw").value = "";
+  document.getElementById("cpConfirmPw").value = "";
+  document.getElementById("cpErr").textContent = "";
+}
+function hideChangePassword() {
+  document.getElementById("changePwModal").style.display = "none";
+}
+async function doChangePassword() {
+  if (!currentUser || currentUser.isGuest) return;
+  const oldPassword = document.getElementById("cpOldPw").value;
+  const newPassword = document.getElementById("cpNewPw").value;
+  const confirmPw   = document.getElementById("cpConfirmPw").value;
+  const errEl = document.getElementById("cpErr");
+  if (!oldPassword || !newPassword || !confirmPw) { errEl.textContent = "Semua field wajib diisi."; return; }
+  if (newPassword.length < 6) { errEl.textContent = "Password baru minimal 6 karakter."; return; }
+  if (newPassword !== confirmPw) { errEl.textContent = "Konfirmasi password tidak cocok."; return; }
+  try {
+    // JWT auth — no need to send username, server reads it from token
+    await apiPost("/api/change-password", { oldPassword, newPassword }, true);
+    hideChangePassword();
+    showToast("Password berhasil diubah! ✅");
+  } catch (e) {
+    errEl.textContent = e.message;
+  }
+}
+
+// ── Delete Account ─────────────────────────────────
+async function doDeleteAccount() {
+  if (!currentUser || currentUser.isGuest) { showToast("Tidak ada akun untuk dihapus."); return; }
+  const pw = prompt("Masukkan password Anda untuk konfirmasi penghapusan akun:");
+  if (!pw) return;
+  if (!confirm("PERINGATAN: Semua data akun dan progress akan dihapus permanen. Lanjutkan?")) return;
+  try {
+    await apiDelete("/api/accounts/" + currentUser.username, { password: pw });
+    const prefix = "jpfc_" + currentUser.username + "_";
+    Object.keys(localStorage).filter(k => k.startsWith(prefix)).forEach(k => localStorage.removeItem(k));
+    currentUser = null;
+    clearToken();
+    showLoginOverlay();
+    showToast("Akun berhasil dihapus.");
+  } catch (e) {
+    showToast("Gagal: " + e.message);
+  }
+}
+
+// =====================================================
+// APP STATE
+// =====================================================
+let state = {
+  currentPage: "home",
+  selectedCategory: "JLPT N5 Vocabulary",
+  currentDeck: [],
+  cardIndex: 0,
+  isFlipped: false,
+  mastered: {},
+  quizCat: "JLPT N5 Vocabulary",
+  quizType: "kanji",
+  quizCount: 10,
+  quizQuestions: [],
+  quizCurrent: 0,
+  quizCorrect: 0,
+  quizWrong: 0,
+  settings: { darkMode: false, showJlptBadge: true, autoFlip: false, audioEnabled: true }
+};
+
+// =====================================================
+// LOCALSTORAGE PERSISTENCE  (namespaced per user)
+// =====================================================
+function userPrefix() {
+  return currentUser && !currentUser.isGuest ? "jpfc_" + currentUser.username + "_" : "jpfc_guest_";
+}
+function saveState() {
+  if (!currentUser || currentUser.isGuest) return;
+  const p = userPrefix();
+  try {
+    localStorage.setItem(p + "mastered",  JSON.stringify(state.mastered));
+    localStorage.setItem(p + "category",  state.selectedCategory);
+    localStorage.setItem(p + "settings",  JSON.stringify(state.settings));
+    localStorage.setItem(p + "cardIndex", state.cardIndex);
+  } catch(e) {}
+}
+function loadState() {
+  const p = userPrefix();
+  try {
+    const m = localStorage.getItem(p + "mastered");  if (m) state.mastered = JSON.parse(m);
+    const c = localStorage.getItem(p + "category");  if (c) state.selectedCategory = c;
+    const s = localStorage.getItem(p + "settings");  if (s) state.settings = { ...state.settings, ...JSON.parse(s) };
+    const i = localStorage.getItem(p + "cardIndex"); if (i) state.cardIndex = parseInt(i) || 0;
+  } catch(e) {}
+}
+function saveSetting(key, value) { state.settings[key] = value; saveState(); }
+
+// =====================================================
+// PAGE ROUTING
+// =====================================================
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + page).classList.add("active");
+  document.querySelectorAll("[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+  state.currentPage = page;
+  if (page === "home")        renderHome();
+  if (page === "categories")  renderCategories();
+  if (page === "progress")    renderProgress();
+  if (page === "settings")    renderSettings();
+  if (page === "flashcards")  renderFlashcard();
+  if (page === "quiz")        resetQuizUI();
+}
+
+// =====================================================
+// DARK MODE
+// =====================================================
+function applyDark() {
+  document.body.classList.toggle("dark", state.settings.darkMode);
+  document.getElementById("darkBtn").textContent = state.settings.darkMode ? "☀️" : "🌙";
+  const toggle = document.getElementById("darkModeToggle");
+  if (toggle) toggle.checked = state.settings.darkMode;
+}
+function toggleDark() { state.settings.darkMode = !state.settings.darkMode; applyDark(); saveState(); }
+function toggleDarkFromSettings(cb) { state.settings.darkMode = cb.checked; applyDark(); saveState(); }
+
+// =====================================================
+// HOME PAGE
+// =====================================================
+function renderHome() {
+  const totalCards    = VOCAB.length;
+  const masteredCount = Object.values(state.mastered).filter(v => v).length;
+  const pct = Math.round((masteredCount / totalCards) * 100);
+  document.getElementById("homeStats").innerHTML = `
+    <div class="stat-card"><div class="num">${totalCards}</div><div class="label">Total Kosakata</div></div>
+    <div class="stat-card"><div class="num">${masteredCount}</div><div class="label">Sudah Dikuasai</div></div>
+    <div class="stat-card"><div class="num">${totalCards - masteredCount}</div><div class="label">Belum Dikuasai</div></div>
+    <div class="stat-card"><div class="num">${Object.keys(CAT_META).length}</div><div class="label">Kategori</div></div>
+  `;
+  document.getElementById("homeProgress").innerHTML = `
+    <div class="progress-label"><span>Kosakata Dikuasai</span><span>${masteredCount} / ${totalCards} (${pct}%)</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+}
+
+// =====================================================
+// CATEGORIES PAGE
+// =====================================================
+function renderCategories() {
+  const grid = document.getElementById("catGrid");
+  grid.innerHTML = "";
+  for (const [cat, meta] of Object.entries(CAT_META)) {
+    const count = VOCAB.filter(v => v.category === cat).length;
+    const masteredInCat = VOCAB.filter(v => v.category === cat && state.mastered[vocabKey(v)]).length;
+    const pct = count ? Math.round((masteredInCat / count) * 100) : 0;
+    const sel = cat === state.selectedCategory ? " selected" : "";
+    const div = document.createElement("div");
+    div.className = "cat-card" + sel;
+    div.innerHTML = `
+      <div class="cat-icon">${meta.icon}</div>
+      <div class="cat-name">${cat}</div>
+      <div class="cat-count">${masteredInCat}/${count} dikuasai</div>
+      <div class="cat-progress-bar"><div class="cat-progress-fill" style="width:${pct}%"></div></div>
+    `;
+    div.onclick = () => { state.selectedCategory = cat; saveState(); renderCategories(); showPage("flashcards"); };
+    grid.appendChild(div);
+  }
+}
+
+// =====================================================
+// PROGRESS PAGE
+// =====================================================
+function renderProgress() {
+  const grid = document.getElementById("progressGrid");
+  grid.innerHTML = "";
+  for (const [cat, meta] of Object.entries(CAT_META)) {
+    const all = VOCAB.filter(v => v.category === cat);
+    const mastered = all.filter(v => state.mastered[vocabKey(v)]).length;
+    const pct = all.length ? Math.round((mastered / all.length) * 100) : 0;
+    const div = document.createElement("div");
+    div.className = "progress-cat-card";
+    div.innerHTML = `
+      <h3>${meta.icon} ${cat}</h3>
+      <div class="progress-label"><span>${mastered} / ${all.length}</span><span>${pct}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    `;
+    grid.appendChild(div);
+  }
+  const masteredAll = VOCAB.filter(v => state.mastered[vocabKey(v)]);
+  document.getElementById("masteredCount").textContent = masteredAll.length;
+  const list = document.getElementById("masteredList");
+  const noEl = document.getElementById("noMastered");
+  if (masteredAll.length === 0) {
+    list.innerHTML = ""; noEl.style.display = "block";
+  } else {
+    noEl.style.display = "none";
+    list.innerHTML = masteredAll.map(v => `<span class="mastered-tag">${v.kanji}</span>`).join("");
+  }
+}
+
+// =====================================================
+// FLASHCARD SYSTEM
+// =====================================================
+function vocabKey(v) { return v.kanji + "|" + v.category; }
+
+function buildDeck() {
+  state.currentDeck = VOCAB.filter(v => v.category === state.selectedCategory);
+  if (state.cardIndex >= state.currentDeck.length) state.cardIndex = 0;
+  if (state.currentPage === "flashcards") renderFlashcard();
+}
+
+function renderFlashcard() {
+  const deck = state.currentDeck;
+  if (!deck.length) return;
+  const card = deck[state.cardIndex];
+  const key  = vocabKey(card);
+  const wrap = document.getElementById("cardWrap");
+
+  // Reset flip
+  if (state.settings.autoFlip) {
+    state.isFlipped = true; wrap.classList.add("flipped");
+  } else {
+    state.isFlipped = false; wrap.classList.remove("flipped");
+  }
+
+  document.getElementById("cardKanji").textContent   = card.kanji;
+  document.getElementById("cardReading").textContent = card.reading;
+  document.getElementById("cardEn").textContent      = card.en;
+  document.getElementById("cardId").textContent      = "🇮🇩 " + card.id;
+  document.getElementById("fcCounter").textContent   = (state.cardIndex + 1) + " / " + deck.length;
+  document.getElementById("fcCatLabel").textContent  = "📂 " + state.selectedCategory;
+  document.getElementById("cardMasteredBadge").textContent = state.mastered[key] ? "✅" : "";
+
+  const badge = document.getElementById("cardJlptBadge");
+  if (card.jlpt && state.settings.showJlptBadge !== false) {
+    badge.textContent = card.jlpt; badge.style.display = "block";
+  } else { badge.style.display = "none"; }
+
+  // Progress bar
+  const masteredInDeck = deck.filter(v => state.mastered[vocabKey(v)]).length;
+  const pct = Math.round((masteredInDeck / deck.length) * 100);
+  document.getElementById("fcProgressFill").style.width = pct + "%";
+  document.getElementById("fcProgressPct").textContent  = pct + "%";
+  document.getElementById("fcProgressLabel").textContent = "Dikuasai " + masteredInDeck + "/" + deck.length;
+}
+
+function flipCard() {
+  state.isFlipped = !state.isFlipped;
+  document.getElementById("cardWrap").classList.toggle("flipped", state.isFlipped);
+}
+
+function nextCard() {
+  if (!state.currentDeck.length) return;
+  state.cardIndex = (state.cardIndex + 1) % state.currentDeck.length;
+  renderFlashcard(); saveState();
+}
+
+function prevCard() {
+  if (!state.currentDeck.length) return;
+  state.cardIndex = (state.cardIndex - 1 + state.currentDeck.length) % state.currentDeck.length;
+  renderFlashcard(); saveState();
+}
+
+function shuffleDeck() {
+  for (let i = state.currentDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.currentDeck[i], state.currentDeck[j]] = [state.currentDeck[j], state.currentDeck[i]];
+  }
+  state.cardIndex = 0; renderFlashcard(); showToast("Kartu diacak!");
+}
+
+function restartDeck() {
+  state.currentDeck = VOCAB.filter(v => v.category === state.selectedCategory);
+  state.cardIndex = 0; renderFlashcard(); showToast("Kartu di-restart!");
+}
+
+function markMastered() {
+  const card = state.currentDeck[state.cardIndex];
+  if (!card) return;
+  state.mastered[vocabKey(card)] = true;
+  renderFlashcard(); saveState(); showToast("✅ Dikuasai!");
+  if (state.cardIndex < state.currentDeck.length - 1) setTimeout(nextCard, 400);
+}
+
+function markUnmastered() {
+  const card = state.currentDeck[state.cardIndex];
+  if (!card) return;
+  state.mastered[vocabKey(card)] = false;
+  renderFlashcard(); saveState(); showToast("❌ Ditandai belum dikuasai");
+}
+
+// =====================================================
+// AUDIO
+// =====================================================
+function speak(text) {
+  if (!state.settings.audioEnabled || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = "ja-JP"; utt.rate = 0.9;
+  window.speechSynthesis.speak(utt);
+}
+
+function speakCard() {
+  const card = state.currentDeck[state.cardIndex];
+  if (card) speak(card.kanji);
+}
+
+function testAudio() { speak("こんにちは。日本語フラッシュへようこそ。"); }
+
+// =====================================================
+// QUIZ SYSTEM
+// =====================================================
+function renderQuizSetup() {
+  const sel = document.getElementById("quizCatSel");
+  sel.innerHTML = Object.keys(CAT_META).map(c => `<option value="${c}" ${c === state.quizCat ? "selected" : ""}>${c}</option>`).join("");
+  document.getElementById("quizTypeSel").value  = state.quizType;
+  document.getElementById("quizCountIn").value  = state.quizCount;
+}
+
+function resetQuizUI() {
+  renderQuizSetup();
+  document.getElementById("quizSetup").style.display   = "block";
+  document.getElementById("quizActive").style.display  = "none";
+  document.getElementById("quizResults").style.display = "none";
+}
+
+function startQuiz() {
+  state.quizCat   = document.getElementById("quizCatSel").value;
+  state.quizType  = document.getElementById("quizTypeSel").value;
+  state.quizCount = parseInt(document.getElementById("quizCountIn").value) || 10;
+  const pool = VOCAB.filter(v => v.category === state.quizCat);
+  if (pool.length < 4) { showToast("Kategori ini butuh minimal 4 kosakata."); return; }
+  // Build questions
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const qCount = Math.min(state.quizCount, shuffled.length);
+  state.quizQuestions = shuffled.slice(0, qCount).map(card => {
+    const others = pool.filter(v => vocabKey(v) !== vocabKey(card)).sort(() => Math.random() - 0.5).slice(0, 3);
+    const choices = [...others, card].sort(() => Math.random() - 0.5);
+    return { card, choices };
+  });
+  state.quizCurrent = 0; state.quizCorrect = 0; state.quizWrong = 0;
+  document.getElementById("quizSetup").style.display   = "none";
+  document.getElementById("quizActive").style.display  = "block";
+  document.getElementById("quizResults").style.display = "none";
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const { card, choices } = state.quizQuestions[state.quizCurrent];
+  const total = state.quizQuestions.length;
+  const qNum  = state.quizCurrent + 1;
+  const pct   = Math.round((state.quizCurrent / total) * 100);
+
+  document.getElementById("quizQNum").textContent   = `Soal ${qNum} dari ${total}`;
+  document.getElementById("quizProgressLabel").textContent = `Soal ${qNum} / ${total}`;
+  document.getElementById("quizProgressPct").textContent   = pct + "%";
+  document.getElementById("quizProgressFill").style.width  = pct + "%";
+  document.getElementById("quizFeedback").textContent = "";
+  document.getElementById("quizNextBtn").style.display = "none";
+
+  let qText = "", qSub = "";
+  if (state.quizType === "kanji")     { qText = card.kanji;   qSub = "Apa artinya dalam bahasa Indonesia?"; }
+  if (state.quizType === "reading")   { qText = card.reading; qSub = "Apa artinya dalam bahasa Indonesia?"; }
+  if (state.quizType === "id2kanji")  { qText = card.id;      qSub = "Pilih Kanji / kosakata yang tepat"; }
+  if (state.quizType === "en2kanji")  { qText = card.en;      qSub = "Pilih Kanji / kosakata yang tepat"; }
+  document.getElementById("quizQText").textContent = qText;
+  document.getElementById("quizQSub").textContent  = qSub;
+
+  const choicesEl = document.getElementById("quizChoices");
+  choicesEl.innerHTML = "";
+  choices.forEach(c => {
+    let label = "";
+    if (state.quizType === "kanji" || state.quizType === "reading") label = c.id;
+    else label = c.kanji;
+    const btn = document.createElement("button");
+    btn.className = "choice-btn";
+    btn.textContent = label;
+    btn.onclick = () => checkAnswer(btn, c, card, choices);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, chosen, correct, choices) {
+  document.querySelectorAll(".choice-btn").forEach(b => b.onclick = null);
+  const isCorrect = vocabKey(chosen) === vocabKey(correct);
+  if (isCorrect) {
+    btn.classList.add("correct");
+    state.quizCorrect++;
+    document.getElementById("quizFeedback").innerHTML = `<span style="color:var(--green)">✅ Benar!</span>`;
+  } else {
+    btn.classList.add("wrong");
+    state.quizWrong++;
+    // Highlight correct answer
+    const allBtns = document.querySelectorAll(".choice-btn");
+    allBtns.forEach((b, i) => {
+      if (vocabKey(choices[i]) === vocabKey(correct)) b.classList.add("correct");
+    });
+    document.getElementById("quizFeedback").innerHTML = `<span style="color:var(--red)">❌ Salah. Jawaban: ${correct.id}</span>`;
+  }
+  document.getElementById("quizNextBtn").style.display = "inline-flex";
+}
+
+function nextQuizQuestion() {
+  state.quizCurrent++;
+  if (state.quizCurrent >= state.quizQuestions.length) { showQuizResults(); return; }
+  renderQuizQuestion();
+}
+
+function showQuizResults() {
+  document.getElementById("quizActive").style.display  = "none";
+  document.getElementById("quizResults").style.display = "block";
+  const total = state.quizQuestions.length;
+  const pct   = Math.round((state.quizCorrect / total) * 100);
+  document.getElementById("resultScore").textContent   = pct + "%";
+  document.getElementById("resultCorrect").textContent = state.quizCorrect;
+  document.getElementById("resultWrong").textContent   = state.quizWrong;
+  document.getElementById("resultTotal").textContent   = total;
+  let msg = pct >= 90 ? "Luar biasa! Kamu hampir sempurna! 🌟" :
+            pct >= 70 ? "Bagus sekali! Terus semangat! 💪" :
+            pct >= 50 ? "Cukup baik. Latihan lagi yuk! 📖" : "Jangan menyerah! Belajar terus! 🗾";
+  document.getElementById("resultMessage").textContent = msg;
+}
+
+function restartQuiz() {
+  document.getElementById("quizResults").style.display = "none";
+  startQuiz();
+}
+
+// =====================================================
+// SETTINGS PAGE
+// =====================================================
+function renderSettings() {
+  document.getElementById("darkModeToggle").checked = state.settings.darkMode;
+  document.getElementById("jlptBadgeToggle").checked = state.settings.showJlptBadge !== false;
+  document.getElementById("autoFlipToggle").checked  = !!state.settings.autoFlip;
+  document.getElementById("audioToggle").checked     = state.settings.audioEnabled !== false;
+  if (currentUser) {
+    const lbl = document.getElementById("settingsAccountLabel");
+    const sub = document.getElementById("settingsAccountSub");
+    if (currentUser.isGuest) {
+      lbl.textContent = "Mode Tamu";
+      sub.textContent = "Daftar akun agar progress tersimpan di server";
+    } else {
+      lbl.textContent = currentUser.displayName + " (@" + currentUser.username + ")";
+      sub.textContent = "Data akun tersimpan di accounts.json";
+    }
+    document.getElementById("settingsDeleteRow").style.display = currentUser.isGuest ? "none" : "flex";
+    document.getElementById("settingsChangePwRow").style.display = currentUser.isGuest ? "none" : "flex";
+  }
+}
+
+function resetProgress() {
+  if (!confirm("Yakin ingin mereset semua progress? Tindakan ini tidak bisa dibatalkan.")) return;
+  state.mastered = {}; state.cardIndex = 0;
+  saveState(); showToast("Progress berhasil di-reset!"); renderSettings();
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+// =====================================================
+// KEYBOARD SHORTCUTS
+// =====================================================
+document.addEventListener("keydown", (e) => {
+  if (state.currentPage !== "flashcards") return;
+  if (e.key === "ArrowRight" || e.key === "d") nextCard();
+  if (e.key === "ArrowLeft"  || e.key === "a") prevCard();
+  if (e.key === " " || e.key === "f") { e.preventDefault(); flipCard(); }
+  if (e.key === "m") markMastered();
+  if (e.key === "u") markUnmastered();
+  if (e.key === "p") speakCard();
+});
+
+// =====================================================
+// INITIALIZATION
+// =====================================================
+function init() {
+  const token = getToken();
+  if (token) {
+    // Verify JWT token with server via GET /api/me
+    fetch(API + "/api/me", { headers: { "Authorization": "Bearer " + token } })
+      .then(r => r.json())
+      .then(data => {
+        if (data.username) {
+          activateUser(data.username, data.displayName, false);
+        } else {
+          clearToken();
+          showLoginOverlay();
+        }
+      })
+      .catch(() => {
+        // Server offline or token invalid
+        clearToken();
+        showLoginOverlay();
+      });
+  } else {
+    showLoginOverlay();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
